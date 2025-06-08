@@ -4879,12 +4879,30 @@ irc_server_fingerprint_str_sizes ()
  */
 
 int
-irc_server_compare_fingerprints (const char *fingerprint,
+irc_server_compare_fingerprints (struct t_irc_server *server,
+                                 const char *fingerprint,
                                  const unsigned char *fingerprint_server,
                                  ssize_t fingerprint_size)
 {
     ssize_t i;
     unsigned int value;
+
+    char *fp_server = alloca(fingerprint_size * 2+1);
+    for (i = 0; i < fingerprint_size; i++)
+    {
+        fp_server[i*2]   = "0123456789abcdef"[fingerprint_server[i] >> 4];
+        fp_server[i*2+1] = "0123456789abcdef"[fingerprint_server[i] & 0x0f];
+    }
+    fp_server[fingerprint_size*2] = 0;
+
+    weechat_printf (
+        server->buffer,
+        _("%sirc_server_compare_fingerprints: (%s) ==? (%s)"),
+        weechat_prefix ("network"),
+        fingerprint,
+        fp_server
+        );
+                        
 
     if ((ssize_t)strlen (fingerprint) != fingerprint_size * 2)
         return -1;
@@ -4979,7 +4997,8 @@ irc_server_check_certificate_fingerprint (struct t_irc_server *server,
         if (fingerprint_server[algo])
         {
             /* check if the fingerprint matches */
-            if (irc_server_compare_fingerprints (*ptr_fingerprint,
+            if (irc_server_compare_fingerprints (server,
+                                                 *ptr_fingerprint,
                                                  fingerprint_server[algo],
                                                  size_bytes) == 0)
             {
@@ -5026,7 +5045,7 @@ irc_server_gnutls_callback (const void *pointer, void *data,
     char *cert_path, *cert_str, *fingerprint_eval;
     char *tls_password;
     const char *ptr_cert_path, *ptr_fingerprint;
-    int rc, ret, fingerprint_match, hostname_match, cert_temp_init;
+    int rc, ret, fingerprint_match_0, fingerprint_match_1, hostname_match, cert_temp_init;
     struct t_hashtable *options;
     gnutls_datum_t cinfo;
     int rinfo;
@@ -5076,7 +5095,8 @@ irc_server_gnutls_callback (const void *pointer, void *data,
         }
 
         /* set match options */
-        fingerprint_match = (ptr_fingerprint && ptr_fingerprint[0]) ? 0 : 1;
+        fingerprint_match_0 = (ptr_fingerprint && ptr_fingerprint[0]) ? 0 : 1;
+        fingerprint_match_1 = fingerprint_match_0;
         hostname_match = 0;
 
         /* get the peer's raw certificate (chain) as sent by the peer */
@@ -5111,7 +5131,7 @@ irc_server_gnutls_callback (const void *pointer, void *data,
                     /* check if fingerprint matches the first certificate */
                     if (fingerprint_eval && fingerprint_eval[0])
                     {
-                        fingerprint_match = irc_server_check_certificate_fingerprint (
+                        fingerprint_match_0 = irc_server_check_certificate_fingerprint (
                             server, cert_temp, fingerprint_eval);
                     }
                     /* check if hostname matches in the first certificate */
@@ -5119,6 +5139,16 @@ irc_server_gnutls_callback (const void *pointer, void *data,
                                                         server->current_address) != 0)
                     {
                         hostname_match = 1;
+                    }
+                }
+                /* checks on second certificate received */
+                if (i == 1)
+                {
+                    /* check if fingerprint matches the first certificate */
+                    if (fingerprint_eval && fingerprint_eval[0])
+                    {
+                        fingerprint_match_1 = irc_server_check_certificate_fingerprint (
+                            server, cert_temp, fingerprint_eval);
                     }
                 }
                 /* display infos about certificate */
@@ -5168,11 +5198,19 @@ irc_server_gnutls_callback (const void *pointer, void *data,
              */
             if (ptr_fingerprint && ptr_fingerprint[0])
             {
-                if (fingerprint_match)
+                if (fingerprint_match_0)
                 {
                     weechat_printf (
                         server->buffer,
-                        _("%sgnutls: certificate fingerprint matches"),
+                        _("%sgnutls: certificate[0] fingerprint matches"),
+                        weechat_prefix ("network"));
+                }
+                else
+                if (fingerprint_match_1)
+                {
+                    weechat_printf (
+                        server->buffer,
+                        _("%sgnutls: certificate[1] fingerprint matches"),
                         weechat_prefix ("network"));
                 }
                 else
