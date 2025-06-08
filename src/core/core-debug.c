@@ -1,7 +1,7 @@
 /*
- * core-debug.c - debug functions
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Debug functions */
 
 /* for wcwidth in wchar.h */
 #define _XOPEN_SOURCE
@@ -93,7 +95,7 @@ long long debug_long_callbacks = 0;    /* callbacks taking more than        */
  */
 
 void
-debug_build_info ()
+debug_build_info (void)
 {
     /* display version and compilation date/time */
     string_fprintf (
@@ -343,7 +345,7 @@ debug_windows_tree_display (struct t_gui_window_tree *tree, int indent)
  */
 
 void
-debug_windows_tree ()
+debug_windows_tree (void)
 {
     gui_chat_printf (NULL, "");
     gui_chat_printf (NULL, _("Windows tree:"));
@@ -355,7 +357,7 @@ debug_windows_tree ()
  */
 
 void
-debug_memory ()
+debug_memory (void)
 {
 #ifdef HAVE_MALLINFO2
     struct mallinfo2 info;
@@ -501,7 +503,7 @@ debug_hdata_map_cb (void *data,
  */
 
 void
-debug_hdata ()
+debug_hdata (void)
 {
     int count;
 
@@ -519,7 +521,7 @@ debug_hdata ()
  */
 
 void
-debug_hooks ()
+debug_hooks (void)
 {
     int i;
 
@@ -609,6 +611,12 @@ debug_hooks_plugin_types (const char *plugin_mask, const char **hook_types)
                                        (ptr_hook->plugin) ?
                                        ptr_hook->plugin->name : PLUGIN_CORE,
                                        -1);
+                    if (ptr_hook->subplugin)
+                    {
+                        string_dyn_concat (result_type, "(", -1);
+                        string_dyn_concat (result_type, ptr_hook->subplugin, -1);
+                        string_dyn_concat (result_type, ")", -1);
+                    }
                     string_dyn_concat (result_type, ": ", -1);
                     string_dyn_concat (result_type, desc, -1);
                     string_dyn_concat (result_type, "\n", -1);
@@ -653,7 +661,7 @@ debug_hooks_plugin_types (const char *plugin_mask, const char **hook_types)
  */
 
 void
-debug_infolists ()
+debug_infolists (void)
 {
     struct t_infolist *ptr_infolist;
     struct t_infolist_item *ptr_item;
@@ -817,7 +825,7 @@ debug_libs_cb (const void *pointer, void *data,
  */
 
 void
-debug_directories ()
+debug_directories (void)
 {
     char *extra_libdir, str_temp[1024];
 
@@ -865,7 +873,9 @@ debug_display_time_elapsed (struct timeval *time1, struct timeval *time2,
 
     gettimeofday (&debug_timeval_end, NULL);
     diff = util_timeval_diff (time1, time2);
-    str_diff = util_get_microseconds_string (diff);
+    if (diff < 0)
+        diff *= -1;
+    str_diff = util_get_microseconds_string ((unsigned long long)diff);
 
     if (display)
     {
@@ -1026,7 +1036,7 @@ debug_unicode (const char *string)
  */
 
 void
-debug_init ()
+debug_init (void)
 {
     /*
      * hook signals with high priority, to be sure they will be used before
@@ -1042,6 +1052,6 @@ debug_init ()
  */
 
 void
-debug_end ()
+debug_end (void)
 {
 }

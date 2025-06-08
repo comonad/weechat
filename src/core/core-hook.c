@@ -1,7 +1,7 @@
 /*
- * core-hook.c - WeeChat hooks management
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* WeeChat hooks management */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -159,7 +161,7 @@ t_callback_hook *hook_callback_print_log[HOOK_NUM_TYPES] =
  */
 
 void
-hook_init ()
+hook_init (void)
 {
     int type, sock[2], rc;
 
@@ -367,7 +369,7 @@ hook_remove_from_list (struct t_hook *hook)
  */
 
 void
-hook_remove_deleted ()
+hook_remove_deleted (void)
 {
     int type;
     struct t_hook *ptr_hook, *next_hook;
@@ -458,7 +460,7 @@ hook_valid (struct t_hook *hook)
  */
 
 void
-hook_exec_start ()
+hook_exec_start (void)
 {
     hook_exec_recursion++;
 }
@@ -468,7 +470,7 @@ hook_exec_start ()
  */
 
 void
-hook_exec_end ()
+hook_exec_end (void)
 {
     if (hook_exec_recursion > 0)
         hook_exec_recursion--;
@@ -523,7 +525,7 @@ hook_callback_end (struct t_hook *hook, struct t_hook_exec_cb *hook_exec_cb)
         time_diff = util_timeval_diff (&hook_exec_cb->start_time, &end_time);
         if (time_diff >= debug_long_callbacks)
         {
-            str_diff = util_get_microseconds_string (time_diff);
+            str_diff = util_get_microseconds_string ((unsigned long long)time_diff);
             log_printf (
                 _("debug: long callback: hook %s (%s), plugin: %s, "
                   "subplugin: %s, time elapsed: %s"),
@@ -774,7 +776,7 @@ unhook_all_plugin (struct t_weechat_plugin *plugin, const char *subplugin)
  */
 
 void
-unhook_all ()
+unhook_all (void)
 {
     int type;
     struct t_hook *ptr_hook, *next_hook;
@@ -939,7 +941,7 @@ hook_add_to_infolist (struct t_infolist *infolist, struct t_hook *pointer,
  */
 
 void
-hook_print_log ()
+hook_print_log (void)
 {
     int type;
     struct t_hook *ptr_hook;

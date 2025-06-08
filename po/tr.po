@@ -1,5 +1,8 @@
-# Copyright (C) 2013 Hasan Kiran <sunder67@hotmail.com>
-# Copyright (C) 2020-2024 Emir SARI <emir_sari@icloud.com>
+#
+# SPDX-FileCopyrightText: 2013 Hasan Kiran <sunder67@hotmail.com>
+# SPDX-FileCopyrightText: 2020-2024 Emir SARI <emir_sari@icloud.com>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
 #
 # This file is part of WeeChat, the extensible chat client.
 #
@@ -20,8 +23,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WeeChat\n"
 "Report-Msgid-Bugs-To: flashcode@flashtux.org\n"
-"POT-Creation-Date: 2025-02-18 22:07+0100\n"
-"PO-Revision-Date: 2025-01-04 18:21+0100\n"
+"POT-Creation-Date: 2025-05-04 09:21+0200\n"
+"PO-Revision-Date: 2025-05-04 09:25+0200\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: weechat-dev <weechat-dev@nongnu.org>\n"
 "Language: tr\n"
@@ -5720,6 +5723,14 @@ msgstr "yalnızca ilk bulunan takma ad ile tamamla"
 msgid "chars ignored for nick completion"
 msgstr "takma ad tamamlamasında yok sayılan karakterler"
 
+msgid ""
+"comma-separated list of nicks to ignore (not completed); the whole nick must "
+"be set in this option even if chars are ignored in completion with option "
+"weechat.completion.nick_ignore_chars; look up for nicks is with exact case "
+"then lower case, so it's possible to use only lower case for nicks in this "
+"option"
+msgstr ""
+
 msgid "send alert (BEL) when a partial completion occurs"
 msgstr "kısmi bir tamamlama gerçekleştiğinde uyarı (BEL) gönder"
 
@@ -7294,6 +7305,12 @@ msgid ""
 "10 and 99 buffers"
 msgstr ""
 
+msgid "    - ${number_zero}: like ${number} but the number is zero-padded"
+msgstr ""
+
+msgid "    - ${number_zero2}: like ${number2} but the number is zero-padded"
+msgstr ""
+
 msgid ""
 "    - ${number_displayed}: \"1\" if the number is displayed, otherwise \"0\""
 msgstr ""
@@ -7454,9 +7471,13 @@ msgstr ""
 "bu biçimle kullanılabilir; bu, takma ad listesinde pek çok takma ad bulunan "
 "arabelleklerde yavaş olabilir, bu yüzden öntanımlı olarak devre dışıdır"
 
+#, fuzzy
+#| msgid ""
+#| "when the nick prefix is enabled, display a space instead if there is no "
+#| "nick prefix on the buffer"
 msgid ""
 "when the nick prefix is enabled, display a space instead if there is no nick "
-"prefix on the buffer"
+"prefix on the buffer (only for channel, private and list buffers)"
 msgstr ""
 "takma ad öneki etkinleştirildiğinde, eğer arabellekte bir önek yoksa bunun "
 "yerine bir boşluk görüntüle"
@@ -18128,8 +18149,11 @@ msgstr "  [c] İptal"
 msgid "xfer chat"
 msgstr "xfer sohbeti"
 
-msgid "ETA"
-msgstr "Tahmini varış süresi"
+msgid "time left:"
+msgstr ""
+
+msgid "time left: unknown"
+msgstr ""
 
 msgid "Xfer list"
 msgstr "Xfer listesi"

@@ -1,7 +1,7 @@
 /*
- * script.c - script manager for WeeChat
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Script manager for WeeChat */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -135,7 +137,7 @@ script_download_enabled (int display_error)
  */
 
 void
-script_get_loaded_plugins ()
+script_get_loaded_plugins (void)
 {
     int i, language;
     struct t_hdata *hdata;
@@ -163,7 +165,7 @@ script_get_loaded_plugins ()
  */
 
 void
-script_get_scripts ()
+script_get_scripts (void)
 {
     int i;
     char hdata_name[128], *filename, *ptr_base_name;

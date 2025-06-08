@@ -1,7 +1,7 @@
 /*
- * test-core-crypto.cpp - test cryptographic functions
+ * SPDX-FileCopyrightText: 2020-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2020-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Test cryptographic functions */
 
 #include "CppUTest/TestHarness.h"
 

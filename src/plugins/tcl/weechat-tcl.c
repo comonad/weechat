@@ -1,8 +1,8 @@
 /*
- * weechat-tcl.c - tcl plugin for WeeChat
+ * SPDX-FileCopyrightText: 2008-2010 Dmitry Kobylin <fnfal@academ.tsc.ru>
+ * SPDX-FileCopyrightText: 2008-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2008-2010 Dmitry Kobylin <fnfal@academ.tsc.ru>
- * Copyright (C) 2008-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -19,6 +19,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Tcl plugin for WeeChat */
 
 #undef _
 
@@ -500,7 +502,7 @@ weechat_tcl_unload_name (const char *name)
  */
 
 void
-weechat_tcl_unload_all ()
+weechat_tcl_unload_all (void)
 {
     while (tcl_scripts)
     {

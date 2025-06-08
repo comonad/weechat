@@ -1,7 +1,7 @@
 /*
- * trigger-buffer.c - debug buffer for triggers
+ * SPDX-FileCopyrightText: 2014-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2014-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Debug buffer for triggers */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -105,7 +107,7 @@ trigger_buffer_set_filter (const char *filter)
  */
 
 void
-trigger_buffer_set_title ()
+trigger_buffer_set_title (void)
 {
     const char *ptr_filter;
     char title[1024];
@@ -174,7 +176,7 @@ trigger_buffer_close_cb (const void *pointer, void *data,
  */
 
 void
-trigger_buffer_set_callbacks ()
+trigger_buffer_set_callbacks (void)
 {
     struct t_gui_buffer *ptr_buffer;
 
@@ -383,7 +385,7 @@ trigger_buffer_display_trigger (struct t_trigger *trigger,
  */
 
 void
-trigger_buffer_end ()
+trigger_buffer_end (void)
 {
     if (trigger_buffer)
     {

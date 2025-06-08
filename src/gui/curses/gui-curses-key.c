@@ -1,7 +1,7 @@
 /*
- * gui-curses-key.c - keyboard functions for Curses GUI
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Keyboard functions for Curses GUI */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -146,6 +148,7 @@ gui_key_default_bindings (int context, int create_option)
         BIND("ctrl-c,d",          "/input insert \\x04");
         BIND("ctrl-c,i",          "/input insert \\x1D");
         BIND("ctrl-c,o",          "/input insert \\x0F");
+        BIND("ctrl-c,s",          "/input insert \\x1E");
         BIND("ctrl-c,v",          "/input insert \\x16");
         BIND("ctrl-c,_",          "/input insert \\x1F");
         BIND("meta-right",        "/buffer +1");

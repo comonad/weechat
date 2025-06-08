@@ -1,8 +1,8 @@
 /*
- * weechat-ruby.c - ruby plugin for WeeChat
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2005-2007 Emmanuel Bouthenot <kolter@openics.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
- * Copyright (C) 2005-2007 Emmanuel Bouthenot <kolter@openics.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -19,6 +19,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Ruby plugin for WeeChat */
 
 #undef _
 
@@ -348,7 +350,7 @@ weechat_ruby_output_flush_ruby (VALUE self)
  */
 
 void
-weechat_ruby_output_flush ()
+weechat_ruby_output_flush (void)
 {
     const char *ptr_command;
     char *temp_buffer, *command;
@@ -847,7 +849,7 @@ weechat_ruby_reload_name (const char *name)
  */
 
 void
-weechat_ruby_unload_all ()
+weechat_ruby_unload_all (void)
 {
     while (ruby_scripts)
     {

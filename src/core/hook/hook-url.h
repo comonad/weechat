@@ -1,5 +1,7 @@
 /*
- * Copyright (C) 2023-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2023-2025 Sébastien Helleu <flashcode@flashtux.org>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -19,6 +21,8 @@
 
 #ifndef WEECHAT_HOOK_URL_H
 #define WEECHAT_HOOK_URL_H
+
+#include <pthread.h>
 
 struct t_weechat_plugin;
 struct t_infolist_item;

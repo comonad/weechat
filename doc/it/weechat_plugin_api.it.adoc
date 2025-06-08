@@ -1,13 +1,13 @@
+// SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+// SPDX-FileCopyrightText: 2010-2012 Marco Paolone <marcopaolone@gmail.com>
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 = Referenze API per Plugin di WeeChat
 :author: Sébastien Helleu
 :email: flashcode@flashtux.org
 :lang: it
 include::includes/attributes-it.adoc[]
-
-// TRANSLATION MISSING
-Translators:
-
-* Marco Paolone <marcopaolone@gmail.com>, 2010-2012
 
 Questo manuale documenta il client di chat WeeChat, ed è parte
 del programma stesso.
@@ -2297,7 +2297,7 @@ Argomenti:
 Valore restituito:
 
 * array di stringhe, NULL in caso di problemi (deve essere liberata chiamando
-  <<_free_split_command,free_split_command>> dopo l'uso)
+  <<_string_free_split_command,string_free_split_command>> dopo l'uso)
 
 Esempio in C:
 
@@ -4831,6 +4831,44 @@ if (weechat_file_compress ("/tmp/test.txt", "/tmp/test.txt.zst", "zstd", 50))
 [NOTE]
 Questa funzione non è disponibile nelle API per lo scripting.
 
+// TRANSLATION MISSING
+==== file_compare
+
+_WeeChat ≥ 4.7.0._
+
+Compare the content of two files.
+
+Prototipo:
+
+[source,c]
+----
+int weechat_file_compare (const char *filename1, const char *filename2);
+----
+
+Argomenti:
+
+* _filename1_: first file to compare
+* _filename2_: second file to compare
+
+Valore restituito:
+
+* 0: both files have same content
+* 1: content is different
+* 2: error (file not found or read error)
+
+Esempio in C:
+
+[source,c]
+----
+if (weechat_file_compare ("/tmp/test.txt", "/tmp/test2.txt") == 0)
+{
+    /* same content */
+}
+----
+
+[NOTE]
+Questa funzione non è disponibile nelle API per lo scripting.
+
 [[util]]
 === Utilità
 
@@ -4985,7 +5023,7 @@ Questa funzione non è disponibile nelle API per lo scripting.
 // TRANSLATION MISSING
 ==== util_strftimeval
 
-_WeeChat ≥ 4.2.0, updated in 4.3.0._
+_WeeChat ≥ 4.2.0, updated in 4.3.0, 4.7.0._
 
 Format date and time like function `strftime` in C library, using `struct timeval`
 as input, and supporting extra specifiers.
@@ -5002,6 +5040,8 @@ Arguments:
 * _string_: buffer where the formatted string is stored
 * _max_: string size
 * _format_: format, the same as _strftime_ function, with these extra specifiers:
+** `%@`: return the date expressed in Coordinated Universal Time (UTC)
+   instead of date relative to the user's specified timezone _(WeeChat ≥ 4.7.0)_
 ** `%.N` where `N` is between 1 and 6: zero-padded microseconds on N digits
    (for example `%.3` for milliseconds)
 ** `%f`: alias of `%.6`
@@ -5018,8 +5058,8 @@ C example:
 char time[256];
 struct timeval tv;
 gettimeofday (&tv, NULL);
-weechat_util_strftimeval (time, sizeof (time), "%FT%T.%f", &tv);
-/* result: 2023-12-26T18:10:04.460509 */
+weechat_util_strftimeval (time, sizeof (time), "%@%FT%T.%fZ", &tv);
+/* result: 2023-12-26T18:10:04.460509Z */
 ----
 
 [NOTE]
@@ -5062,7 +5102,8 @@ Questa funzione non è disponibile nelle API per lo scripting.
 
 ==== util_version_number
 
-_WeeChat ≥ 0.3.9._
+// TRANSLATION MISSING
+_WeeChat ≥ 0.3.9, updated in 4.7.0._
 
 // TRANSLATION MISSING
 Convert a string with WeeChat version to a number.
@@ -5071,7 +5112,7 @@ Prototipo:
 
 [source,c]
 ----
-int weechat_util_version_number (const char *version);
+unsigned long weechat_util_version_number (const char *version);
 ----
 
 Argomenti:
@@ -11394,6 +11435,11 @@ _WeeChat ≥ 4.1.0._
 
 URL transfer.
 
+This function is similar to <<_hook_process,hook_process>> and
+<<_hook_process_hashtable,hook_process_hashtable>> with command "url:..."
+but it uses a thread instead of a new process, making it more lightweight
+and thus recommended for this usage.
+
 Prototipo:
 
 [source,c]
@@ -16297,8 +16343,8 @@ void weechat_window_set_title (const char *title);
 Argomenti:
 
 // TRANSLATION MISSING
-* _title_: nuovo titolo per il terminale (NULL per resettarlo);
-  string is evaluated, so variables like `${info:version}` can be used
+* _title_: nuovo titolo per il terminale; string is evaluated, so variables
+  like `${info:version}` can be used
   (see <<_string_eval_expression,string_eval_expression>>)
 
 Esempio in C:

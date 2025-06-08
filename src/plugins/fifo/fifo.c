@@ -1,7 +1,7 @@
 /*
- * fifo.c - fifo plugin for WeeChat: remote control with FIFO pipe
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Fifo plugin for WeeChat: remote control with FIFO pipe */
 
 #include <stdlib.h>
 #include <unistd.h>
@@ -62,7 +64,7 @@ int fifo_fd_cb (const void *pointer, void *data, int fd);
  */
 
 void
-fifo_create ()
+fifo_create (void)
 {
     struct stat st;
     struct t_hashtable *options;
@@ -146,7 +148,7 @@ fifo_create ()
  */
 
 void
-fifo_remove ()
+fifo_remove (void)
 {
     int fifo_found;
 

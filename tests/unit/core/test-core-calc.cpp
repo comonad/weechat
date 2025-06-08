@@ -1,7 +1,7 @@
 /*
- * test-core-calc.cpp - test calculations functions
+ * SPDX-FileCopyrightText: 2019-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2019-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Test calculations functions */
 
 #include "CppUTest/TestHarness.h"
 
@@ -342,6 +344,7 @@ TEST(CoreCalc, Expression)
     WEE_CHECK_CALC("0.0000000008", "1/1234567890");
     WEE_CHECK_CALC("0.0000000001", "1/12345678901");
     WEE_CHECK_CALC("0", "1/123456789012");
+    WEE_CHECK_CALC("1.2222222222", "1+0.22222222222222222222222222222222222");
 
     /* expressions with parentheses */
     WEE_CHECK_CALC("6", "((6))");

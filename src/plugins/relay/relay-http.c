@@ -1,7 +1,7 @@
 /*
- * relay-http.c - HTTP request parser for relay plugin
+ * SPDX-FileCopyrightText: 2023-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2023-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* HTTP request parser for relay plugin */
 
 #include <stdlib.h>
 #include <unistd.h>
@@ -82,7 +84,7 @@ relay_http_request_reinit (struct t_relay_http_request *request)
  */
 
 struct t_relay_http_request *
-relay_http_request_alloc ()
+relay_http_request_alloc (void)
 {
     struct t_relay_http_request *new_request;
 
@@ -1380,7 +1382,7 @@ relay_http_request_free (struct t_relay_http_request *request)
  */
 
 struct t_relay_http_response *
-relay_http_response_alloc ()
+relay_http_response_alloc (void)
 {
     struct t_relay_http_response *new_response;
 

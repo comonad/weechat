@@ -1,7 +1,7 @@
 /*
- * trigger.c - trigger plugin for WeeChat
+ * SPDX-FileCopyrightText: 2014-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2014-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Trigger plugin for WeeChat */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -698,11 +700,11 @@ trigger_regex_split (const char *str_regex,
 
         /* search the delimiter (which can be more than one char) */
         pos = weechat_utf8_next_char (ptr_regex);
-        while (pos[0] && (weechat_string_charcmp (ptr_regex, pos) == 0))
+        while (pos && pos[0] && (weechat_string_charcmp (ptr_regex, pos) == 0))
         {
             pos = weechat_utf8_next_char (pos);
         }
-        if (!pos[0])
+        if (!pos || !pos[0])
             goto format_error;
         delimiter = weechat_strndup (ptr_regex, pos - ptr_regex);
         if (!delimiter)
@@ -1101,7 +1103,7 @@ trigger_new (const char *name, const char *enabled, const char *hook,
  */
 
 void
-trigger_create_default ()
+trigger_create_default (void)
 {
     int i;
 
@@ -1244,7 +1246,7 @@ trigger_free (struct t_trigger *trigger)
  */
 
 void
-trigger_free_all ()
+trigger_free_all (void)
 {
     while (triggers)
     {
@@ -1257,7 +1259,7 @@ trigger_free_all ()
  */
 
 void
-trigger_print_log ()
+trigger_print_log (void)
 {
     struct t_trigger *ptr_trigger;
     int i;

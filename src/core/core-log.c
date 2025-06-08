@@ -1,8 +1,8 @@
 /*
- * core-log.c - WeeChat log file (weechat.log)
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2006 Emmanuel Bouthenot <kolter@openics.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
- * Copyright (C) 2006 Emmanuel Bouthenot <kolter@openics.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -19,6 +19,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* WeeChat log file (weechat.log) */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -70,20 +72,21 @@ log_open (const char *filename, const char *mode)
     {
         weechat_log_file = stdout;
     }
-    else if (filename)
-    {
-        weechat_log_filename = strdup (filename);
-    }
     else
     {
-        string_asprintf (&weechat_log_filename,
-                         "%s/%s", weechat_state_dir, WEECHAT_LOG_NAME);
+        if (filename)
+        {
+            weechat_log_filename = strdup (filename);
+        }
+        else
+        {
+            string_asprintf (&weechat_log_filename,
+                             "%s/%s", weechat_state_dir, WEECHAT_LOG_NAME);
+        }
+        if (!weechat_log_filename)
+            return 0;
+        weechat_log_file = fopen (weechat_log_filename, mode);
     }
-
-    if (!weechat_log_filename)
-        return 0;
-
-    weechat_log_file = fopen (weechat_log_filename, mode);
 
     if (!weechat_log_file)
     {
@@ -117,7 +120,7 @@ log_open (const char *filename, const char *mode)
  */
 
 void
-log_init ()
+log_init (void)
 {
     if (!log_open (NULL, "w"))
     {
@@ -228,7 +231,7 @@ log_printf_hexa (const char *spaces, const char *string)
  */
 
 void
-log_close ()
+log_close (void)
 {
     /* close log file */
     if (weechat_log_file)
@@ -256,7 +259,7 @@ log_close ()
  */
 
 int
-log_crash_rename ()
+log_crash_rename (void)
 {
     char *old_name, *new_name;
     time_t time_now;

@@ -1,7 +1,7 @@
 /*
- * test-scripts.cpp - test scripting API
+ * SPDX-FileCopyrightText: 2017-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2017-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -19,9 +19,11 @@
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* Test scripting API */
+
 #include "CppUTest/TestHarness.h"
 
-#include "tests/tests.h"
+#include "tests.h"
 
 extern "C"
 {
@@ -167,7 +169,7 @@ TEST(Scripts, API)
     ptr_test_scripts_dir = getenv ("WEECHAT_TESTS_SCRIPTS_DIR");
     test_scripts_dir = strdup (
         (ptr_test_scripts_dir) ?
-        ptr_test_scripts_dir : "../tests/scripts/python");
+        ptr_test_scripts_dir : "./scripts/python");
 
     /* build paths for scripting API tests */
     snprintf (path_testapigen, sizeof (path_testapigen),

@@ -1,7 +1,7 @@
 /*
- * irc-bar-item.c - bar items for IRC plugin
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Bar items for IRC plugin */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -624,6 +626,7 @@ struct t_hashtable *
 irc_bar_item_focus_buffer_nicklist (const void *pointer, void *data,
                                     struct t_hashtable *info)
 {
+    unsigned long value;
     int rc;
     struct t_gui_buffer *buffer;
     struct t_irc_nick *ptr_nick;
@@ -634,9 +637,11 @@ irc_bar_item_focus_buffer_nicklist (const void *pointer, void *data,
     if (!str_buffer || !str_buffer[0])
         return NULL;
 
-    rc = sscanf (str_buffer, "%p", &buffer);
+    rc = sscanf (str_buffer, "%lx", &value);
     if ((rc == EOF) || (rc == 0))
         return NULL;
+
+    buffer = (struct t_gui_buffer *)value;
 
     IRC_BUFFER_GET_SERVER_CHANNEL(buffer);
 
@@ -704,7 +709,7 @@ irc_bar_item_buffer_switch (const void *pointer, void *data,
  */
 
 void
-irc_bar_item_update_channel ()
+irc_bar_item_update_channel (void)
 {
     weechat_bar_item_update ("buffer_name");
     weechat_bar_item_update ("buffer_short_name");
@@ -716,7 +721,7 @@ irc_bar_item_update_channel ()
  */
 
 void
-irc_bar_item_init ()
+irc_bar_item_init (void)
 {
     weechat_bar_item_new ("buffer_plugin",
                           &irc_bar_item_buffer_plugin, NULL, NULL);

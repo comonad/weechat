@@ -1,7 +1,7 @@
 /*
- * irc-config.c - IRC configuration options (file irc.conf)
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* IRC configuration options (file irc.conf) */
 
 #include <stdlib.h>
 #include <unistd.h>
@@ -228,7 +230,7 @@ irc_config_get_server_from_option_name (const char *name)
  */
 
 void
-irc_config_compute_nick_colors ()
+irc_config_compute_nick_colors (void)
 {
     struct t_irc_server *ptr_server;
     struct t_irc_channel *ptr_channel;
@@ -3174,7 +3176,7 @@ irc_config_update_cb (const void *pointer, void *data,
  */
 
 int
-irc_config_init ()
+irc_config_init (void)
 {
     int i;
 
@@ -4249,7 +4251,7 @@ irc_config_init ()
  */
 
 int
-irc_config_read ()
+irc_config_read (void)
 {
     int rc;
 
@@ -4289,7 +4291,7 @@ irc_config_write (int write_temp_servers)
  */
 
 void
-irc_config_free ()
+irc_config_free (void)
 {
     weechat_config_free (irc_config_file);
     irc_config_file = NULL;

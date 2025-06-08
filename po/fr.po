@@ -1,6 +1,8 @@
 #
-# Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
-# Copyright (C) 2005-2006 Julien Louis <ptitlouis@sysif.net>
+# SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+# SPDX-FileCopyrightText: 2005-2006 Julien Louis <ptitlouis@sysif.net>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
 #
 # This file is part of WeeChat, the extensible chat client.
 #
@@ -21,8 +23,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WeeChat\n"
 "Report-Msgid-Bugs-To: flashcode@flashtux.org\n"
-"POT-Creation-Date: 2025-02-18 22:07+0100\n"
-"PO-Revision-Date: 2025-02-18 22:08+0100\n"
+"POT-Creation-Date: 2025-05-04 09:21+0200\n"
+"PO-Revision-Date: 2025-05-04 09:24+0200\n"
 "Last-Translator: Sébastien Helleu <flashcode@flashtux.org>\n"
 "Language-Team: weechat-dev <weechat-dev@nongnu.org>\n"
 "Language: fr\n"
@@ -6049,6 +6051,20 @@ msgstr "compléter seulement avec le premier pseudo trouvé"
 msgid "chars ignored for nick completion"
 msgstr "caractères à ignorer pour la complétion des pseudos"
 
+msgid ""
+"comma-separated list of nicks to ignore (not completed); the whole nick must "
+"be set in this option even if chars are ignored in completion with option "
+"weechat.completion.nick_ignore_chars; look up for nicks is with exact case "
+"then lower case, so it's possible to use only lower case for nicks in this "
+"option"
+msgstr ""
+"liste de pseudos à ignorer (non complétés), séparés par des virgules ; le "
+"pseudo entier doit être utilisé dans cette option même si des caractères "
+"sont ignorés dans la complétion avec l'option "
+"weechat.completion.nick_ignore_chars ; la recherche de pseudos s'effectue "
+"avec la casse exacte puis en minuscules, donc il est possible d'utiliser "
+"uniquement des minuscules pour les pseudos dans cette option"
+
 msgid "send alert (BEL) when a partial completion occurs"
 msgstr "envoyer une alerte (BEL) lorsqu'une complétion partielle survient"
 
@@ -7668,6 +7684,16 @@ msgstr ""
 "    - ${number2} : numéro indenté, par exemple \" 1\" s'il y a entre 10 et "
 "99 tampons"
 
+msgid "    - ${number_zero}: like ${number} but the number is zero-padded"
+msgstr ""
+"    - ${number_zero} : comme ${number} mais le numéro est complété par des "
+"zéros"
+
+msgid "    - ${number_zero2}: like ${number2} but the number is zero-padded"
+msgstr ""
+"    - ${number_zero2} : comme ${number2} mais le nombre est complété par des "
+"zéros"
+
 msgid ""
 "    - ${number_displayed}: \"1\" if the number is displayed, otherwise \"0\""
 msgstr ""
@@ -7849,10 +7875,11 @@ msgstr ""
 
 msgid ""
 "when the nick prefix is enabled, display a space instead if there is no nick "
-"prefix on the buffer"
+"prefix on the buffer (only for channel, private and list buffers)"
 msgstr ""
 "lorsque le préfixe de pseudo est activé, afficher un espace à la place s'il "
-"n'y a pas de préfixe de pseudo sur le tampon"
+"n'y a pas de préfixe de pseudo sur le tampon (seulement pour les tampons de "
+"canaux, privés et listes)"
 
 msgid ""
 "comma-separated list of extra signals that are hooked and trigger the "
@@ -18110,8 +18137,11 @@ msgstr "  [c] Annuler"
 msgid "xfer chat"
 msgstr "discussion xfer"
 
-msgid "ETA"
-msgstr "ETA"
+msgid "time left:"
+msgstr "temps restant :"
+
+msgid "time left: unknown"
+msgstr "temps restant : inconnu"
 
 msgid "Xfer list"
 msgstr "Liste Xfer"

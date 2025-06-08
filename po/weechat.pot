@@ -1,5 +1,7 @@
 #
-# Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+# SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
 #
 # This file is part of WeeChat, the extensible chat client.
 #
@@ -21,7 +23,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WeeChat\n"
 "Report-Msgid-Bugs-To: flashcode@flashtux.org\n"
-"POT-Creation-Date: 2025-02-18 22:07+0100\n"
+"POT-Creation-Date: 2025-05-04 09:21+0200\n"
 "PO-Revision-Date: 2014-08-16 10:27+0200\n"
 "Last-Translator: Sébastien Helleu <flashcode@flashtux.org>\n"
 "Language-Team: weechat-dev <weechat-dev@nongnu.org>\n"
@@ -4791,6 +4793,14 @@ msgstr ""
 msgid "chars ignored for nick completion"
 msgstr ""
 
+msgid ""
+"comma-separated list of nicks to ignore (not completed); the whole nick must "
+"be set in this option even if chars are ignored in completion with option "
+"weechat.completion.nick_ignore_chars; look up for nicks is with exact case "
+"then lower case, so it's possible to use only lower case for nicks in this "
+"option"
+msgstr ""
+
 msgid "send alert (BEL) when a partial completion occurs"
 msgstr ""
 
@@ -6105,6 +6115,12 @@ msgid ""
 "10 and 99 buffers"
 msgstr ""
 
+msgid "    - ${number_zero}: like ${number} but the number is zero-padded"
+msgstr ""
+
+msgid "    - ${number_zero2}: like ${number2} but the number is zero-padded"
+msgstr ""
+
 msgid ""
 "    - ${number_displayed}: \"1\" if the number is displayed, otherwise \"0\""
 msgstr ""
@@ -6230,7 +6246,7 @@ msgstr ""
 
 msgid ""
 "when the nick prefix is enabled, display a space instead if there is no nick "
-"prefix on the buffer"
+"prefix on the buffer (only for channel, private and list buffers)"
 msgstr ""
 
 msgid ""
@@ -14754,7 +14770,10 @@ msgstr ""
 msgid "xfer chat"
 msgstr ""
 
-msgid "ETA"
+msgid "time left:"
+msgstr ""
+
+msgid "time left: unknown"
 msgstr ""
 
 msgid "Xfer list"

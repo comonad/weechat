@@ -1,7 +1,7 @@
 /*
- * exec-buffer.c - buffers with output of commands
+ * SPDX-FileCopyrightText: 2014-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2014-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Buffers with output of commands */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -111,7 +113,7 @@ exec_buffer_close_cb (const void *pointer, void *data,
  */
 
 void
-exec_buffer_set_callbacks ()
+exec_buffer_set_callbacks (void)
 {
     struct t_infolist *ptr_infolist;
     struct t_gui_buffer *ptr_buffer;

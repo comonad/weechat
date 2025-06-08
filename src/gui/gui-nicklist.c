@@ -1,7 +1,7 @@
 /*
- * gui-nicklist.c - nicklist functions (used by all GUI)
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Nicklist functions (used by all GUI) */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -1541,7 +1543,7 @@ gui_nicklist_print_log (struct t_gui_nick_group *group, int indent)
  */
 
 void
-gui_nicklist_end ()
+gui_nicklist_end (void)
 {
     if (gui_nicklist_hsignal)
     {

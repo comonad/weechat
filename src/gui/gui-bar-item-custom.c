@@ -1,7 +1,7 @@
 /*
- * gui-bar-item-custom.c - custom bar item functions (used by all GUI)
+ * SPDX-FileCopyrightText: 2022-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2022-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Custom bar item functions (used by all GUI) */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -488,7 +490,7 @@ error:
  */
 
 void
-gui_bar_item_custom_use_temp_items ()
+gui_bar_item_custom_use_temp_items (void)
 {
     struct t_gui_bar_item_custom *ptr_temp_item, *ptr_next_temp_item;
     int i;
@@ -653,7 +655,7 @@ gui_bar_item_custom_free (struct t_gui_bar_item_custom *item)
  */
 
 void
-gui_bar_item_custom_free_all ()
+gui_bar_item_custom_free_all (void)
 {
     while (gui_custom_bar_items)
     {

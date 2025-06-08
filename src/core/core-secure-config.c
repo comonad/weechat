@@ -1,7 +1,7 @@
 /*
- * core-secure-config.c - secured data configuration options (file sec.conf)
+ * SPDX-FileCopyrightText: 2013-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2013-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Secured data configuration options (file sec.conf) */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -542,7 +544,7 @@ secure_config_data_write_cb (const void *pointer, void *data,
  */
 
 int
-secure_config_init_options ()
+secure_config_init_options (void)
 {
     secure_config_file = config_file_new (NULL, SECURE_CONFIG_PRIO_NAME,
                                           &secure_config_reload_cb, NULL, NULL);
@@ -638,7 +640,7 @@ secure_config_init_options ()
  */
 
 int
-secure_config_read ()
+secure_config_read (void)
 {
     int rc;
 
@@ -661,7 +663,7 @@ secure_config_read ()
  */
 
 int
-secure_config_write ()
+secure_config_write (void)
 {
     return config_file_write (secure_config_file);
 }
@@ -675,7 +677,7 @@ secure_config_write ()
  */
 
 int
-secure_config_init ()
+secure_config_init (void)
 {
     int rc;
 
@@ -695,7 +697,7 @@ secure_config_init ()
  */
 
 void
-secure_config_free ()
+secure_config_free (void)
 {
     config_file_free (secure_config_file);
     secure_config_file = NULL;

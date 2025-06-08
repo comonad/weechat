@@ -1,7 +1,7 @@
 /*
- * relay-buffer.c - display clients list on relay buffer
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Display clients list on relay buffer */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -276,7 +278,7 @@ relay_buffer_close_cb (const void *pointer, void *data,
  */
 
 void
-relay_buffer_open ()
+relay_buffer_open (void)
 {
     struct t_hashtable *buffer_props;
 

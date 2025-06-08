@@ -1,7 +1,7 @@
 /*
- * relay-bar-item.c - bar items for relay plugin
+ * SPDX-FileCopyrightText: 2024-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2024-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Bar items for relay plugin */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -93,7 +95,7 @@ relay_bar_item_input_prompt (const void *pointer, void *data,
  */
 
 void
-relay_bar_item_init ()
+relay_bar_item_init (void)
 {
     weechat_bar_item_new ("input_prompt",
                           &relay_bar_item_input_prompt, NULL, NULL);

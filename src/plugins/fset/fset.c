@@ -1,7 +1,7 @@
 /*
- * fset.c - Fast set of WeeChat and plugins options
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Fast set of WeeChat and plugins options */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -86,7 +88,7 @@ fset_debug_dump_cb (const void *pointer, void *data,
  */
 
 void
-fset_add_bar ()
+fset_add_bar (void)
 {
     weechat_bar_new (
         FSET_BAR_NAME, "off", "0", "window",

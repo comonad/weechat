@@ -1,7 +1,7 @@
 /*
- * gui-completion.c - word completion according to context (used by all GUI)
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Word completion according to context (used by all GUI) */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -321,9 +323,11 @@ gui_completion_nick_has_ignored_chars (const char *string)
     int char_size;
     char utf_char[16];
 
-    while (string[0])
+    while (string && string[0])
     {
         char_size = utf8_char_size (string);
+        if (char_size < 1)
+            break;
         memcpy (utf_char, string, char_size);
         utf_char[char_size] = '\0';
 
@@ -350,9 +354,11 @@ gui_completion_nick_strdup_ignore_chars (const char *string)
 
     result = malloc (strlen (string) + 1);
     pos = result;
-    while (string[0])
+    while (string && string[0])
     {
         char_size = utf8_char_size (string);
+        if (char_size < 1)
+            break;
         memcpy (utf_char, string, char_size);
         utf_char[char_size] = '\0';
 
@@ -453,6 +459,44 @@ gui_completion_strncmp (struct t_gui_completion *completion,
 }
 
 /*
+ * Checks if a nick is ignored from completion (no completion with this nick).
+ *
+ * Returns:
+ *   1: nick ignored
+ *   0: nick NOT ignored (can be used in completion)
+ */
+
+int
+gui_completion_nick_ignored (const char *nick)
+{
+    char *nick_lower;
+    int rc;
+
+    if (!config_hashtable_completion_nick_ignore_words
+        || (config_hashtable_completion_nick_ignore_words->items_count == 0))
+    {
+        return 0;
+    }
+
+    if (hashtable_has_key (config_hashtable_completion_nick_ignore_words, nick))
+        return 1;
+
+    rc = 0;
+    nick_lower = string_tolower (nick);
+    if (nick_lower)
+    {
+        if (hashtable_has_key (config_hashtable_completion_nick_ignore_words,
+                               nick_lower))
+        {
+            rc = 1;
+        }
+        free (nick_lower);
+    }
+
+    return rc;
+}
+
+/*
  * Adds a word to completion list.
  */
 
@@ -470,7 +514,8 @@ gui_completion_list_add (struct t_gui_completion *completion, const char *word,
     if (!completion->base_word || !completion->base_word[0]
         || (nick_completion
             && (gui_completion_nickncmp (completion->base_word, word,
-                                         utf8_strlen (completion->base_word)) == 0))
+                                         utf8_strlen (completion->base_word)) == 0)
+            && !gui_completion_nick_ignored (word))
         || (!nick_completion
             && (gui_completion_strncmp (completion,
                                         completion->base_word, word,
@@ -874,13 +919,16 @@ gui_completion_find_context (struct t_gui_completion *completion,
     if (string_is_command_char (ptr_data))
     {
         ptr_data = utf8_next_char (ptr_data);
-        if (ptr_data < data + pos)
+        if (ptr_data)
         {
-            if (string_is_command_char (ptr_data))
-                ptr_data = utf8_next_char (ptr_data);
+            if (ptr_data < data + pos)
+            {
+                if (string_is_command_char (ptr_data))
+                    ptr_data = utf8_next_char (ptr_data);
+            }
+            if (!string_is_command_char (ptr_data))
+                ptr_command = ptr_data;
         }
-        if (!string_is_command_char (ptr_data))
-            ptr_command = ptr_data;
     }
 
     /*
@@ -1675,7 +1723,7 @@ gui_completion_list_words_print_log (struct t_arraylist *list,
  */
 
 void
-gui_completion_print_log ()
+gui_completion_print_log (void)
 {
     struct t_gui_completion *ptr_completion;
 

@@ -1,8 +1,8 @@
 /*
- * core-config.c - WeeChat configuration options (file weechat.conf)
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2005-2006 Emmanuel Bouthenot <kolter@openics.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
- * Copyright (C) 2005-2006 Emmanuel Bouthenot <kolter@openics.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -19,6 +19,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* WeeChat configuration options (file weechat.conf) */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -309,6 +311,7 @@ struct t_config_option *config_completion_nick_case_sensitive = NULL;
 struct t_config_option *config_completion_nick_completer = NULL;
 struct t_config_option *config_completion_nick_first_only = NULL;
 struct t_config_option *config_completion_nick_ignore_chars = NULL;
+struct t_config_option *config_completion_nick_ignore_words = NULL;
 struct t_config_option *config_completion_partial_completion_alert = NULL;
 struct t_config_option *config_completion_partial_completion_command = NULL;
 struct t_config_option *config_completion_partial_completion_command_arg = NULL;
@@ -375,6 +378,7 @@ char **config_eval_syntax_colors = NULL;
 int config_num_eval_syntax_colors = 0;
 char *config_item_time_evaluated = NULL;
 char *config_buffer_time_same_evaluated = NULL;
+struct t_hashtable *config_hashtable_completion_nick_ignore_words = NULL;
 struct t_hashtable *config_hashtable_completion_partial_templates = NULL;
 char **config_hotlist_sort_fields = NULL;
 int config_num_hotlist_sort_fields = 0;
@@ -431,7 +435,7 @@ config_check_config_permissions (const void *pointer, void *data,
  */
 
 void
-config_change_save_config_layout_on_exit ()
+config_change_save_config_layout_on_exit (void)
 {
     if (gui_init_ok && !CONFIG_BOOLEAN(config_look_save_config_on_exit)
         && (CONFIG_ENUM(config_look_save_layout_on_exit) != CONFIG_LOOK_SAVE_LAYOUT_ON_EXIT_NONE))
@@ -496,12 +500,8 @@ config_change_window_title (const void *pointer, void *data,
     (void) data;
     (void) option;
 
-    if (gui_init_ok
-        || (CONFIG_STRING(config_look_window_title)
-            && CONFIG_STRING(config_look_window_title)[0]))
-    {
+    if (gui_init_ok)
         gui_window_set_title (CONFIG_STRING(config_look_window_title));
-    }
 }
 
 /*
@@ -764,7 +764,7 @@ config_change_buffer_time_same (const void *pointer, void *data,
  */
 
 void
-config_compute_prefix_max_length_all_buffers ()
+config_compute_prefix_max_length_all_buffers (void)
 {
     struct t_gui_buffer *ptr_buffer;
 
@@ -783,7 +783,7 @@ config_compute_prefix_max_length_all_buffers ()
  */
 
 void
-config_set_nick_colors ()
+config_set_nick_colors (void)
 {
     if (config_nick_colors)
     {
@@ -862,7 +862,7 @@ config_change_look_nick_color_force (const void *pointer, void *data,
  */
 
 void
-config_set_eval_syntax_colors ()
+config_set_eval_syntax_colors (void)
 {
     if (config_eval_syntax_colors)
     {
@@ -1421,6 +1421,56 @@ config_change_eval_syntax_colors (const void *pointer, void *data,
 }
 
 /*
+ * Callback for changes on option "weechat.completion.nick_ignore_words".
+ */
+
+void
+config_change_completion_nick_ignore_words (const void *pointer,
+                                            void *data,
+                                            struct t_config_option *option)
+{
+    char **words;
+    int num_words, i;
+
+    /* make C compiler happy */
+    (void) pointer;
+    (void) data;
+    (void) option;
+
+    if (!config_hashtable_completion_nick_ignore_words)
+    {
+        config_hashtable_completion_nick_ignore_words = hashtable_new (
+            32,
+            WEECHAT_HASHTABLE_STRING,
+            WEECHAT_HASHTABLE_POINTER,
+            NULL, NULL);
+    }
+    else
+    {
+        hashtable_remove_all (config_hashtable_completion_nick_ignore_words);
+    }
+
+    words = string_split (
+        CONFIG_STRING(config_completion_nick_ignore_words),
+        ",",
+        NULL,
+        WEECHAT_STRING_SPLIT_STRIP_LEFT
+        | WEECHAT_STRING_SPLIT_STRIP_RIGHT
+        | WEECHAT_STRING_SPLIT_COLLAPSE_SEPS,
+        0,
+        &num_words);
+    if (words)
+    {
+        for (i = 0; i < num_words; i++)
+        {
+            hashtable_set (config_hashtable_completion_nick_ignore_words,
+                           words[i], NULL);
+        }
+        string_free_split (words);
+    }
+}
+
+/*
  * Callback for changes on option
  * "weechat.completion.partial_completion_templates".
  */
@@ -1604,7 +1654,7 @@ config_day_change_timer_cb (const void *pointer, void *data,
  */
 
 void
-config_weechat_init_after_read ()
+config_weechat_init_after_read (void)
 {
     int context;
 
@@ -1959,7 +2009,7 @@ config_weechat_debug_get (const char *plugin_name)
  */
 
 void
-config_weechat_debug_set_all ()
+config_weechat_debug_set_all (void)
 {
     struct t_config_option *ptr_option;
     struct t_weechat_plugin *ptr_plugin;
@@ -3179,7 +3229,7 @@ config_weechat_key_delete_option_cb (const void *pointer, void *data,
  */
 
 int
-config_weechat_init_options ()
+config_weechat_init_options (void)
 {
     int context;
     char section_name[128];
@@ -5174,6 +5224,19 @@ config_weechat_init_options ()
             N_("chars ignored for nick completion"),
             NULL, 0, 0, "[]`_-^", NULL, 0,
             NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+        config_completion_nick_ignore_words = config_file_new_option (
+            weechat_config_file, weechat_config_section_completion,
+            "nick_ignore_words", "string",
+            N_("comma-separated list of nicks to ignore (not completed); "
+               "the whole nick must be set in this option even if chars are "
+               "ignored in completion with option "
+               "weechat.completion.nick_ignore_chars; look up for nicks is with "
+               "exact case then lower case, so it's possible to use only lower "
+               "case for nicks in this option"),
+            NULL, 0, 0, "", NULL, 0,
+            NULL, NULL, NULL,
+            &config_change_completion_nick_ignore_words, NULL, NULL,
+            NULL, NULL, NULL);
         config_completion_partial_completion_alert = config_file_new_option (
             weechat_config_file, weechat_config_section_completion,
             "partial_completion_alert", "boolean",
@@ -5527,7 +5590,7 @@ config_weechat_init_options ()
  */
 
 int
-config_weechat_init ()
+config_weechat_init (void)
 {
     int rc;
     struct timeval tv_time;
@@ -5572,6 +5635,8 @@ config_weechat_init ()
         config_change_word_chars_highlight (NULL, NULL, NULL);
     if (!config_word_chars_input)
         config_change_word_chars_input (NULL, NULL, NULL);
+    if (!config_hashtable_completion_nick_ignore_words)
+        config_change_completion_nick_ignore_words (NULL, NULL, NULL);
     if (!config_hashtable_completion_partial_templates)
         config_change_completion_partial_completion_templates (NULL, NULL, NULL);
 
@@ -5588,7 +5653,7 @@ config_weechat_init ()
  */
 
 int
-config_weechat_read ()
+config_weechat_read (void)
 {
     int rc;
 
@@ -5611,7 +5676,7 @@ config_weechat_read ()
  */
 
 int
-config_weechat_write ()
+config_weechat_write (void)
 {
     return config_file_write (weechat_config_file);
 }
@@ -5621,7 +5686,7 @@ config_weechat_write ()
  */
 
 void
-config_weechat_free ()
+config_weechat_free (void)
 {
     config_file_free (weechat_config_file);
 
@@ -5697,6 +5762,12 @@ config_weechat_free ()
     {
         free (config_buffer_time_same_evaluated);
         config_buffer_time_same_evaluated = NULL;
+    }
+
+    if (config_hashtable_completion_nick_ignore_words)
+    {
+        hashtable_free (config_hashtable_completion_nick_ignore_words);
+        config_hashtable_completion_nick_ignore_words = NULL;
     }
 
     if (config_hashtable_completion_partial_templates)

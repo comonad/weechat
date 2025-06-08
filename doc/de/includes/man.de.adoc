@@ -1,3 +1,8 @@
+// SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+// SPDX-FileCopyrightText: 2009-2025 Nils Görs <weechatter@arcor.de>
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // tag::plugin_options[]
 Um eine vollständige Dokumentation der Optionen zu erhalten, siehe
 https://weechat.org/doc/[WeeChat user's guide].
@@ -100,7 +105,9 @@ $HOME/.local/share/weechat/weechat.log::
 WeeChat wird programmiert von Sébastien Helleu und weiteren Beteiligten (eine vollständige Auflistung
 findet man in der AUTHORS.md Datei).
 
+// REUSE-IgnoreStart
 Copyright (C) 2003-2025 {author}
+// REUSE-IgnoreEnd
 
 WeeChat is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by

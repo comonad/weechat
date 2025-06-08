@@ -1,5 +1,7 @@
 /*
- * Copyright (C) 2019 Simmo Saan <simmo.saan@gmail.com>
+ * SPDX-FileCopyrightText: 2019 Simmo Saan <simmo.saan@gmail.com>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -20,6 +22,6 @@
 #ifndef WEECHAT_PLUGIN_BUFLIST_INFO_H
 #define WEECHAT_PLUGIN_BUFLIST_INFO_H
 
-extern void buflist_info_init ();
+extern void buflist_info_init (void);
 
 #endif /* WEECHAT_PLUGIN_BUFLIST_INFO_H */

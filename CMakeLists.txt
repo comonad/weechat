@@ -1,7 +1,9 @@
 #
-# Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
-# Copyright (C) 2007-2008 Julien Louis <ptitlouis@sysif.net>
-# Copyright (C) 2008-2009 Emmanuel Bouthenot <kolter@openics.org>
+# SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+# SPDX-FileCopyrightText: 2007-2008 Julien Louis <ptitlouis@sysif.net>
+# SPDX-FileCopyrightText: 2008-2009 Emmanuel Bouthenot <kolter@openics.org>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
 #
 # This file is part of WeeChat, the extensible chat client.
 #
@@ -31,8 +33,8 @@ set(CMAKE_SKIP_RPATH ON)
 # compiler options
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fsigned-char -fms-extensions -Wall -Wextra -Werror-implicit-function-declaration -Wformat -Werror=format-security")
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fsigned-char -fms-extensions -Wall -Wextra")
-if (CMAKE_C_COMPILER_ID STREQUAL "GNU")
-  # extra options specific to gcc/g++
+if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+  # extra options specific to GCC
   set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wformat-overflow=2 -Wformat-truncation=2")
   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wformat-overflow=2 -Wformat-truncation=2")
 endif()
@@ -129,13 +131,21 @@ option(ENABLE_MAN            "Enable build of man page"                 OFF)
 option(ENABLE_DOC            "Enable build of documentation"            OFF)
 option(ENABLE_DOC_INCOMPLETE "Enable incomplete doc"                    OFF)
 option(ENABLE_TESTS          "Enable tests"                             OFF)
+option(ENABLE_FUZZ           "Enable fuzz testing"                      OFF)
 option(ENABLE_CODE_COVERAGE  "Enable code coverage"                     OFF)
 
 # code coverage
 add_library(coverage_config INTERFACE)
 if(ENABLE_CODE_COVERAGE)
-  target_compile_options(coverage_config INTERFACE -O0 -g --coverage)
-  target_link_libraries(coverage_config INTERFACE --coverage)
+  if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+    # GCC
+    target_compile_options(coverage_config INTERFACE -O0 -g --coverage)
+    target_link_libraries(coverage_config INTERFACE --coverage)
+  elseif(CMAKE_C_COMPILER_ID STREQUAL "Clang")
+    # Clang
+    target_compile_options(coverage_config INTERFACE -g -fprofile-instr-generate -fcoverage-mapping)
+    target_link_libraries(coverage_config INTERFACE -fprofile-instr-generate)
+  endif()
 endif()
 
 # headless mode is required for documentation
@@ -166,6 +176,16 @@ if(ENABLE_TESTS AND NOT ENABLE_HEADLESS)
   message(FATAL_ERROR "Headless mode is required for tests.")
 endif()
 
+# Set this to override aspell's dictionaries directory
+if(ASPELL_DICT_DIR)
+  add_definitions(-DASPELL_DICT_DIR="${ASPELL_DICT_DIR}")
+endif()
+
+# Set this to override the myspell dictionaries directory when using enchant
+if(ENCHANT_MYSPELL_DICT_DIR)
+  add_definitions(-DENCHANT_MYSPELL_DICT_DIR="${ENCHANT_MYSPELL_DICT_DIR}")
+endif()
+
 # option WEECHAT_HOME
 set(WEECHAT_HOME "${WEECHAT_HOME}" CACHE
   STRING "Force a single WeeChat home directory for config, logs, scripts, etc."
@@ -188,6 +208,7 @@ include(FindPkgConfig)
 include(CheckIncludeFiles)
 include(CheckFunctionExists)
 include(CheckSymbolExists)
+include(CheckLibraryExists)
 
 check_include_files("langinfo.h" HAVE_LANGINFO_CODESET)
 check_include_files("sys/resource.h" HAVE_SYS_RESOURCE_H)
@@ -198,11 +219,31 @@ check_symbol_exists("malloc_trim" "malloc.h" HAVE_MALLOC_TRIM)
 check_function_exists(mallinfo HAVE_MALLINFO)
 check_function_exists(mallinfo2 HAVE_MALLINFO2)
 
+check_symbol_exists("htonll" "sys/types.h;netinet/in.h;inttypes.h" HAVE_HTONLL)
+
 check_symbol_exists("eat_newline_glitch" "term.h" HAVE_EAT_NEWLINE_GLITCH)
+
+# Check if res_init requires libresolv
+check_function_exists(res_init, LIBC_HAS_RES_INIT)
+if(NOT LIBC_HAS_RES_INIT)
+  find_library(RESOLV_LIBRARY resolv)
+  if(RESOLV_LIBRARY)
+    check_library_exists("${RESOLV_LIBRARY}" res_init "" LIBRESOLV_HAS_RES_INIT)
+    if(LIBRESOLV_HAS_RES_INIT)
+      list(APPEND EXTRA_LIBS ${RESOLV_LIBRARY})
+    endif()
+  endif()
+endif()
 
 # Check for Large File Support
 if(ENABLE_LARGEFILE)
   add_definitions(-D_FILE_OFFSET_BITS=64 -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -D_LARGE_FILES)
+endif()
+
+# _XPG4_2 is needed for macros like CMSG_SPACE
+# __EXTENSIONS__ is needed for constants like NI_MAXHOST and for struct timeval
+if(CMAKE_HOST_SOLARIS)
+  add_definitions(-D_XPG4_2 -D__EXTENSIONS__)
 endif()
 
 # Check for libgcrypt
@@ -269,7 +310,6 @@ if(ENABLE_TESTS)
   find_package(CppUTest)
   if(CPPUTEST_FOUND)
     enable_testing()
-    add_subdirectory(tests)
   else()
     message(SEND_ERROR "CppUTest not found")
   endif()
@@ -277,6 +317,7 @@ else()
   enable_testing()
   add_test(NAME notests COMMAND true)
 endif()
+add_subdirectory(tests)
 
 configure_file(config.h.cmake config.h @ONLY)
 

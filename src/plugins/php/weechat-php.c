@@ -1,8 +1,8 @@
 /*
- * weechat-php.c - PHP plugin for WeeChat
+ * SPDX-FileCopyrightText: 2006-2017 Adam Saponara <as@php.net>
+ * SPDX-FileCopyrightText: 2017-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2006-2017 Adam Saponara <as@php.net>
- * Copyright (C) 2017-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -32,6 +32,8 @@
  *   shall include the source code for the parts of OpenSSL used as well
  *   as that of the covered work.
  */
+
+/* PHP plugin for WeeChat */
 
 #include <sapi/embed/php_embed.h>
 #include <php.h>
@@ -798,7 +800,7 @@ weechat_php_unload_name (const char *name)
  */
 
 void
-weechat_php_unload_all ()
+weechat_php_unload_all (void)
 {
     while (php_scripts)
     {

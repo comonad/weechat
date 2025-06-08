@@ -1,7 +1,7 @@
 /*
- * buflist-mouse.c - mouse actions for buflist
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Mouse actions for buflist */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -333,6 +335,7 @@ buflist_hsignal_cb (const void *pointer, void *data, const char *signal,
     struct t_gui_buffer *ptr_buffer;
     char *error, str_command[1024];
     long number, number2;
+    unsigned long value;
     int rc, current_buffer_number;
 
     /* make C compiler happy */
@@ -352,9 +355,10 @@ buflist_hsignal_cb (const void *pointer, void *data, const char *signal,
         return WEECHAT_RC_OK;
     }
 
-    rc = sscanf (ptr_pointer, "%p", &ptr_buffer);
+    rc = sscanf (ptr_pointer, "%lx", &value);
     if ((rc == EOF) || (rc == 0))
         return WEECHAT_RC_OK;
+    ptr_buffer = (struct t_gui_buffer *)value;
 
     error = NULL;
     number = strtol (ptr_number, &error, 10);
@@ -437,7 +441,7 @@ buflist_hsignal_cb (const void *pointer, void *data, const char *signal,
  */
 
 int
-buflist_mouse_init ()
+buflist_mouse_init (void)
 {
     int i;
 
@@ -458,6 +462,6 @@ buflist_mouse_init ()
  */
 
 void
-buflist_mouse_end ()
+buflist_mouse_end (void)
 {
 }

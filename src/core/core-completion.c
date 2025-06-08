@@ -1,8 +1,8 @@
 /*
- * core-completion.c - completion for WeeChat commands
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2006 Emmanuel Bouthenot <kolter@openics.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
- * Copyright (C) 2006 Emmanuel Bouthenot <kolter@openics.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -19,6 +19,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Completion for WeeChat commands */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -2227,7 +2229,7 @@ completion_list_add_eval_variables_cb (const void *pointer, void *data,
  */
 
 void
-completion_init ()
+completion_init (void)
 {
     hook_completion (NULL, "buffers_names", /* formerly "%b" */
                      N_("names of buffers"),

@@ -1,7 +1,9 @@
 /*
  * weechat-plugin.h - header to compile WeeChat plugins
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -74,7 +76,7 @@ struct t_weelist_item;
  * please change the date with current one; for a second change at same
  * date, increment the 01, otherwise please keep 01.
  */
-#define WEECHAT_PLUGIN_API_VERSION "20250215-01"
+#define WEECHAT_PLUGIN_API_VERSION "20250508-01"
 
 /* macros for defining plugin infos */
 #define WEECHAT_PLUGIN_NAME(__name)                                     \
@@ -455,6 +457,7 @@ struct t_weechat_plugin
     int (*file_copy) (const char *from, const char *to);
     int (*file_compress) (const char *from, const char *to,
                           const char *compressor, int compression_level);
+    int (*file_compare) (const char *filename1, const char *filename2);
 
     /* util */
     int (*util_timeval_cmp) (struct timeval *tv1, struct timeval *tv2);
@@ -464,10 +467,10 @@ struct t_weechat_plugin
     int (*util_strftimeval) (char *string, int max, const char *format,
                              struct timeval *tv);
     int (*util_parse_time) (const char *datetime, struct timeval *tv);
-    int (*util_version_number) (const char *version);
+    unsigned long (*util_version_number) (const char *version);
 
     /* sorted lists */
-    struct t_weelist *(*list_new) ();
+    struct t_weelist *(*list_new) (void);
     struct t_weelist_item *(*list_add) (struct t_weelist *weelist,
                                         const char *data,
                                         const char *where,
@@ -998,7 +1001,7 @@ struct t_weechat_plugin
                                               const void *close_callback_pointer,
                                               void *close_callback_data);
     struct t_gui_buffer *(*buffer_search) (const char *plugin, const char *name);
-    struct t_gui_buffer *(*buffer_search_main) ();
+    struct t_gui_buffer *(*buffer_search_main) (void);
     void (*buffer_clear) (struct t_gui_buffer *buffer);
     void (*buffer_close) (struct t_gui_buffer *buffer);
     void (*buffer_merge) (struct t_gui_buffer *buffer,
@@ -1526,6 +1529,8 @@ extern int weechat_plugin_end (struct t_weechat_plugin *plugin);
                               __compression_level)                      \
     (weechat_plugin->file_compress)(__from, __to, __compressor,         \
                                     __compression_level)
+#define weechat_file_compare(__filename1, __filename2)                  \
+    (weechat_plugin->file_compress)(__filename1, __filename2)
 
 /* util */
 #define weechat_util_timeval_cmp(__time1, __time2)                      \

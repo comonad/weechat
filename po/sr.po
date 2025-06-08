@@ -1,5 +1,7 @@
 #
-# Copyright (C) 2024 Иван Пешић <ivan.pesic@gmail.com>
+# SPDX-FileCopyrightText: 2024 Иван Пешић <ivan.pesic@gmail.com>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
 #
 # This file is part of WeeChat, the extensible chat client.
 #
@@ -20,8 +22,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WeeChat\n"
 "Report-Msgid-Bugs-To: flashcode@flashtux.org\n"
-"POT-Creation-Date: 2025-02-18 22:07+0100\n"
-"PO-Revision-Date: 2025-02-12 11:16+0400\n"
+"POT-Creation-Date: 2025-05-04 09:21+0200\n"
+"PO-Revision-Date: 2025-05-04 09:25+0200\n"
 "Last-Translator: Ivan Pešić <ivan.pesic@gmail.com>\n"
 "Language-Team: weechat-dev <weechat-dev@nongnu.org>\n"
 "Language: sr\n"
@@ -1464,12 +1466,6 @@ msgid "debug functions"
 msgstr "дибаг функције"
 
 #. TRANSLATORS: only text between angle brackets (eg: "<name>") may be translated
-#, fuzzy
-#| msgid ""
-#| "list || set <plugin> <level> || dump [<plugin>] || hooks [<plugin_mask> "
-#| "[<hook_type>...]] || buffer|certs|color|dirs|infolists|key|libs|memory|"
-#| "tags|term|url|windows || callbacks <duration>[<unit>] || mouse|cursor "
-#| "[verbose] || hdata [free] || time <command> || unicode <string>"
 msgid ""
 "list || set <plugin> <level> || dump [<plugin>] || hooks [<plugin_mask> "
 "[<hook_type>...]] || buffer|certs|color|dirs|infolists|key|libs|memory|tags|"
@@ -1479,7 +1475,7 @@ msgstr ""
 "list || set <додатак> <ниво> || dump [<додатак>] || hooks [<маска_додатака> "
 "[<тип_куке>...]] || buffer|certs|color|dirs|infolists|libs|memory|tags|term|"
 "url|windows || callbacks <трајање>[<јединица>] || mouse|cursor [verbose] || "
-"hdata [free] || time <команда> || unicode <стринг>"
+"hdata [free] || time <команда> || unicode <стринг> || whitespace"
 
 msgid "raw[list]: list plugins with debug levels"
 msgstr "raw[list]: исписује додатке са дибаг нивоима"
@@ -1612,6 +1608,9 @@ msgid ""
 "in buffers and bars (see options weechat.look.whitespace_char and "
 "weechat.look.tab_whitespace_char)"
 msgstr ""
+"raw[whitespace]: укљ./искљ. режим празног простора: размаци и табулатори "
+"постају видљиви у баферима и тракама (погледајте опције "
+"weechat.look.whitespace_char и weechat.look.tab_whitespace_char)"
 
 msgid "evaluate expression"
 msgstr "израчунавање израза"
@@ -5423,6 +5422,10 @@ msgid ""
 "command `/debug whitespace`; width on screen must be exactly one char; "
 "subsequent chars are set by option weechat.look.whitespace_char"
 msgstr ""
+"први карактер који се приказује за табулације када је командом `/debug "
+"whitespace` уљкључен режим празног простора; ширина на екрану мора да буде "
+"тачно један карактер; накнадни карактери се постављају опцијом "
+"weechat.look.whitespace_char"
 
 msgid "number of spaces used to display tabs in messages"
 msgstr "број размака који се користи за приказ табулатора у порукама"
@@ -5439,6 +5442,9 @@ msgid ""
 "debug whitespace`; width on screen must be exactly one char; see also option "
 "weechat.look.tab_whitespace_char"
 msgstr ""
+"карактер који се приказује за размаке када је командом `/debug whitespace` "
+"уљкључен режим празног простора; ширина на екрану мора да буде тачно један "
+"карактер; погледајте такође опцијоу weechat.look.tab_whitespace_char"
 
 msgid ""
 "automatically zoom on current window if the terminal becomes too small to "
@@ -5838,6 +5844,19 @@ msgstr "довршава се само први пронађени надима�
 
 msgid "chars ignored for nick completion"
 msgstr "карактери који се игноришу при довршавању надимка"
+
+msgid ""
+"comma-separated list of nicks to ignore (not completed); the whole nick must "
+"be set in this option even if chars are ignored in completion with option "
+"weechat.completion.nick_ignore_chars; look up for nicks is with exact case "
+"then lower case, so it's possible to use only lower case for nicks in this "
+"option"
+msgstr ""
+"листа надимака радвојених запетама који се игноришу (не довршавају се); цео "
+"надимак мора да се постави у ову опцију чак и ако се карактери игноришу "
+"опцијом weechat.completion.nick_ignore_chars; претрага надимака је редом "
+"узимајући у обзир величину слова, па затим мала слова, тако да у овој опцији "
+"могу да се користе надимци исписани малим словима"
 
 msgid "send alert (BEL) when a partial completion occurs"
 msgstr "шаље упозорење (BEL) када се догоди делимично довршавање"
@@ -7418,6 +7437,12 @@ msgstr ""
 "    - ${number2}: увучени број, на пример „ 1” ако постоји између 10 и 99 "
 "бафера"
 
+msgid "    - ${number_zero}: like ${number} but the number is zero-padded"
+msgstr ""
+
+msgid "    - ${number_zero2}: like ${number2} but the number is zero-padded"
+msgstr ""
+
 msgid ""
 "    - ${number_displayed}: \"1\" if the number is displayed, otherwise \"0\""
 msgstr "    - ${number_displayed}: „1” ако се број приказује, у супротном „0”"
@@ -7595,10 +7620,11 @@ msgstr ""
 
 msgid ""
 "when the nick prefix is enabled, display a space instead if there is no nick "
-"prefix on the buffer"
+"prefix on the buffer (only for channel, private and list buffers)"
 msgstr ""
 "када је укључен префикс надимка, у случају да за бафер није дефинисан "
-"префикс надимка, приказује се размак"
+"префикс надимка, приказује се размак (само за бафере канала, приватне и "
+"бафере листе)"
 
 msgid ""
 "comma-separated list of extra signals that are hooked and trigger the "
@@ -9447,35 +9473,29 @@ msgstr[0] "канал"
 msgstr[1] "канала"
 msgstr[2] "канала"
 
-#, fuzzy
-#| msgid "All servers:"
 msgid "All connected servers:"
-msgstr "Сви сервери:"
+msgstr "Сви повезани сервери:"
 
 msgid "All servers:"
 msgstr "Сви сервери:"
 
-#, fuzzy
-#| msgid "%s%s: disconnected from server"
 msgid "No connected server"
-msgstr "%s%s: прекинута је веза са сервером"
+msgstr "Нема ниједног повезаног сервера"
 
 msgid "No server"
 msgstr "Нема сервера"
 
-#, fuzzy, c-format
-#| msgid "Servers with \"%s\":"
+#, c-format
 msgid "Connected servers with \"%s\":"
-msgstr "Сервери са „%s”:"
+msgstr "Повезани сервери са „%s”:"
 
 #, c-format
 msgid "Servers with \"%s\":"
 msgstr "Сервери са „%s”:"
 
-#, fuzzy, c-format
-#| msgid "No server found with \"%s\""
+#, c-format
 msgid "No connected server found with \"%s\""
-msgstr "Није пронађен ниједан сервер са „%s”"
+msgstr "Није пронађен ниједан повезани сервер са „%s”"
 
 #, c-format
 msgid "No server found with \"%s\""
@@ -10677,22 +10697,16 @@ msgid "list, add or remove IRC servers"
 msgstr "испис, додавање или уклањање IRC сервера"
 
 #. TRANSLATORS: only text between angle brackets (eg: "<name>") may be translated
-#, fuzzy
-#| msgid ""
-#| "list|listfull [<name>] || add|addreplace <name> <hostname>[/<port>] [-"
-#| "temp] [-<option>[=<value>]] [-no<option>] || copy|rename <name> "
-#| "<new_name> || reorder <name>... || open <name>|-all [<name>...] || del|"
-#| "keep <name> || deloutq|jump || raw [<filter>]"
 msgid ""
 "list|listfull [-connected] [<name>] || add|addreplace <name> <hostname>[/"
 "<port>] [-temp] [-<option>[=<value>]] [-no<option>] || copy|rename <name> "
 "<new_name> || reorder <name>... || open <name>|-all [<name>...] || del|keep "
 "<name> || deloutq|jump || raw [<filter>]"
 msgstr ""
-"list|listfull [<име>] || add|addreplace <име> <имехоста>[/<порт>] [-temp] [-"
-"<опција>[=<вредност>]] [-no<опција>] || copy|rename <име> <ново_име> || "
-"reorder <име>... || open <име>|-all [<име>...] || del|keep <име> || deloutq|"
-"jump || raw [<филтер>]"
+"list|listfull [-connected] [<име>] || add|addreplace <име> <имехоста>[/"
+"<порт>] [-temp] [-<опција>[=<вредност>]] [-no<опција>] || copy|rename <име> "
+"<ново_име> || reorder <име>... || open <име>|-all [<име>...] || del|keep "
+"<име> || deloutq|jump || raw [<филтер>]"
 
 msgid "raw[list]: list servers (without argument, this list is displayed)"
 msgstr "raw[list]: листа сервера (без аргумента се приказује ова листа)"
@@ -10700,10 +10714,8 @@ msgstr "raw[list]: листа сервера (без аргумента се п�
 msgid "raw[listfull]: list servers with detailed info for each server"
 msgstr "raw[listfull]: листа сервера са детаљним инфо за сваки сервер"
 
-#, fuzzy
-#| msgid "raw[-all]: set new nick for all connected servers"
 msgid "raw[-connected]: list only connected servers"
-msgstr "raw[-all]: нови надимак се поставља на све повезане сервере"
+msgstr "raw[-connected]: приказује само повезане сервере"
 
 msgid "raw[add]: add a new server"
 msgstr "raw[add]: додавање новог сервера"
@@ -17586,8 +17598,11 @@ msgstr "  [c] Откажи"
 msgid "xfer chat"
 msgstr "xfer разговор"
 
-msgid "ETA"
-msgstr "ETA"
+msgid "time left:"
+msgstr "преостало време:"
+
+msgid "time left: unknown"
+msgstr "преостало време: непознато"
 
 msgid "Xfer list"
 msgstr "Xfer листа"

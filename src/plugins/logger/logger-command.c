@@ -1,7 +1,7 @@
 /*
- * logger-command.c - logger commands
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -19,6 +19,8 @@
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* Logger commands */
+
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -33,7 +35,7 @@
  */
 
 void
-logger_list ()
+logger_list (void)
 {
     struct t_infolist *ptr_infolist;
     struct t_logger_buffer *ptr_logger_buffer;
@@ -161,7 +163,7 @@ logger_command_cb (const void *pointer, void *data,
  */
 
 void
-logger_command_init ()
+logger_command_init (void)
 {
     weechat_hook_command (
         "logger",

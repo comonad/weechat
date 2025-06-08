@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+
 # WeeChat Upgrade guidelines
 
 These upgrade guidelines only contain instructions for version upgrades which require manual actions.\
@@ -6,6 +12,31 @@ If a version is not listed here, that means no particular action is required for
 When upgrading from version X to Y, please read and apply all instructions from version X+1 to version Y (both included).
 
 For a list of all changes in each version, please see [CHANGELOG.md](CHANGELOG.md).
+
+## Version 4.7.0
+
+### API functions utf8_next_char and utf8_char_size
+
+The function [utf8_next_char](https://weechat.org/doc/weechat/plugin/#_utf8_next_char)
+has been fixed and now returns NULL when an empty string is received (instead
+of the next char, which is after the end of string).
+
+The function [utf8_char_size](https://weechat.org/doc/weechat/plugin/#_utf8_char_size)
+has been fixed and now returns 0 when an empty string is received (instead of 1).
+
+### API function util_version_number
+
+The function [util_version_number](https://weechat.org/doc/weechat/plugin/#_util_version_number)
+has been fixed and now returns an "unsigned long" instead of "int", so that any
+version up to "255.255.255.255" (0xFFFFFFFF) can be returned.
+
+## Version 4.6.3
+
+### API function util_version_number
+
+An integer overflow has been fixed in the function
+[util_version_number](https://weechat.org/doc/weechat/plugin/#_util_version_number)
+which now returns a version up to "127.255.255.255" (0x7FFFFFFF).
 
 ## Version 4.6.0
 

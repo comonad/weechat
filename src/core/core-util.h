@@ -1,5 +1,7 @@
 /*
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -29,7 +31,7 @@ extern long long util_timeval_diff (struct timeval *tv1, struct timeval *tv2);
 extern void util_timeval_add (struct timeval *tv, long long interval);
 
 /* time */
-extern char *util_get_microseconds_string (long long diff);
+extern char *util_get_microseconds_string (unsigned long long microseconds);
 extern const char *util_get_time_string (const time_t *date);
 extern int util_strftimeval (char *string, int max, const char *format,
                              struct timeval *tv);
@@ -41,10 +43,11 @@ extern void util_get_time_diff (time_t time1, time_t time2,
 
 /* delay */
 
-extern long long util_parse_delay (const char *string_delay,
-                                   long long default_factor);
+extern int util_parse_delay (const char *string_delay,
+                             unsigned long long default_factor,
+                             unsigned long long *delay);
 
 /* version */
-extern int util_version_number (const char *version);
+extern unsigned long util_version_number (const char *version);
 
 #endif /* WEECHAT_UTIL_H */

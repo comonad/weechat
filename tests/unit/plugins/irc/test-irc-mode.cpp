@@ -1,7 +1,7 @@
 /*
- * test-irc-mode.cpp - test IRC mode functions
+ * SPDX-FileCopyrightText: 2019-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2019-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <http://www.gnu.org/licenses/>.
  */
+
+/* Test IRC mode functions */
 
 #include "CppUTest/TestHarness.h"
 

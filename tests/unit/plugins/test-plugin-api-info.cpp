@@ -1,7 +1,7 @@
 /*
- * test-plugin-api-info.cpp - tests API info functions
+ * SPDX-FileCopyrightText: 2023-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2023-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -19,9 +19,11 @@
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* Tests API info functions */
+
 #include "CppUTest/TestHarness.h"
 
-#include "tests/tests.h"
+#include "tests.h"
 
 extern "C"
 {
@@ -81,7 +83,7 @@ TEST(PluginApiInfo, VersionNumberCb)
     char *str, str_version_number[128];
 
     snprintf (str_version_number, sizeof (str_version_number),
-              "%d", util_version_number (version_get_version ()));
+              "%lu", util_version_number (version_get_version ()));
     WEE_TEST_STR(str_version_number, hook_info_get (NULL, "version_number", NULL));
     WEE_TEST_STR(str_version_number, hook_info_get (NULL, "version_number", ""));
 

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 = Référence API extension WeeChat
 :author: Sébastien Helleu
 :email: flashcode@flashtux.org
@@ -2201,7 +2205,7 @@ Paramètres :
 Valeur de retour :
 
 * tableau de chaînes, NULL en cas de problème (doit être supprimé par un appel à
-  <<_free_split_command,free_split_command>> après utilisation)
+  <<_string_free_split_command,string_free_split_command>> après utilisation)
 
 Exemple en C :
 
@@ -4699,6 +4703,43 @@ if (weechat_file_compress ("/tmp/test.txt", "/tmp/test.txt.zst", "zstd", 50))
 [NOTE]
 Cette fonction n'est pas disponible dans l'API script.
 
+==== file_compare
+
+_WeeChat ≥ 4.7.0._
+
+Compare the content of two files.
+
+Prototype:
+
+[source,c]
+----
+int weechat_file_compare (const char *filename1, const char *filename2);
+----
+
+Arguments:
+
+* _filename1_: first file to compare
+* _filename2_: second file to compare
+
+Return value:
+
+* 0: both files have same content
+* 1: content is different
+* 2: error (file not found or read error)
+
+C example:
+
+[source,c]
+----
+if (weechat_file_compare ("/tmp/test.txt", "/tmp/test2.txt") == 0)
+{
+    /* same content */
+}
+----
+
+[NOTE]
+This function is not available in scripting API.
+
 [[util]]
 === Util
 
@@ -4841,7 +4882,7 @@ Cette fonction n'est pas disponible dans l'API script.
 
 ==== util_strftimeval
 
-_WeeChat ≥ 4.2.0, mis à jour dans la 4.3.0._
+_WeeChat ≥ 4.2.0, mis à jour dans la 4.3.0, 4.7.0._
 
 Formatter la date et l'heure comme la fonction `strftime` de la bibliothèque C,
 en utilisant un `struct timeval` en entrée et en supportant des caractères de
@@ -4860,6 +4901,8 @@ Paramètres :
 * _max_ : taille de la chaîne
 * _format_ : format, le même que celui de la fonction _strftime_, avec des
   caractères de conversion supplémentaires :
+** `%@` : retourner la date exprimée en Temps Universel Coordonné (UTC)
+   au lieu de la date relative au fuseau horaire de l'utilisateur _(WeeChat ≥ 4.7.0)_
 ** `%.N` où `N` est entre 1 and 6: microsecondes remplies avec des zéros sur
    N chiffres (par exemple `%.3` pour les millisecondes)
 ** `%f` : alias de `%.6`
@@ -4876,8 +4919,8 @@ Exemple en C :
 char time[256];
 struct timeval tv;
 gettimeofday (&tv, NULL);
-weechat_util_strftimeval (time, sizeof (time), "%FT%T.%f", &tv);
-/* résultat : 2023-12-26T18:10:04.460509 */
+weechat_util_strftimeval (time, sizeof (time), "%@%FT%T.%fZ", &tv);
+/* résultat : 2023-12-26T18:10:04.460509Z */
 ----
 
 [NOTE]
@@ -4919,7 +4962,7 @@ Cette fonction n'est pas disponible dans l'API script.
 
 ==== util_version_number
 
-_WeeChat ≥ 0.3.9._
+_WeeChat ≥ 0.3.9, mis à jour dans la 4.7.0._
 
 Convertir une chaîne avec la version WeeChat en nombre.
 
@@ -4927,7 +4970,7 @@ Prototype :
 
 [source,c]
 ----
-int weechat_util_version_number (const char *version);
+unsigned long weechat_util_version_number (const char *version);
 ----
 
 Paramètres :
@@ -11185,6 +11228,11 @@ _WeeChat ≥ 4.1.0._
 
 Transfert d'URL.
 
+Cette fonction est similaire à <<_hook_process,hook_process>> et
+<<_hook_process_hashtable,hook_process_hashtable>> avec la commande "url:..."
+mais elle utilise un thread au lieu d'un nouveau processus, la rendant plus
+légère et donc recommandée pour cet usage.
+
 Prototype :
 
 [source,c]
@@ -15864,9 +15912,9 @@ void weechat_window_set_title (const char *title);
 
 Paramètres :
 
-* _title_ : nouveau titre pour le terminal (NULL pour réinitialiser le titre) ;
-  la chaîne est évaluée, donc les variables comme `${info:version}` peuvent
-  être utilisées (voir <<_string_eval_expression,string_eval_expression>>)
+* _title_ : nouveau titre pour le terminal ; la chaîne est évaluée, donc les variables
+  comme `${info:version}` peuvent être utilisées
+  (voir <<_string_eval_expression,string_eval_expression>>)
 
 Exemple en C :
 

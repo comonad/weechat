@@ -1,5 +1,7 @@
 /*
- * Copyright (C) 2013-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2013-2025 Sébastien Helleu <flashcode@flashtux.org>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -43,7 +45,7 @@ extern int secure_decrypt_data (const char *buffer, int length_buffer,
                                 const char *passphrase, char **decrypted,
                                 int *length_decrypted);
 extern int secure_decrypt_data_not_decrypted (const char *passphrase);
-extern int secure_init ();
-extern void secure_end ();
+extern int secure_init (void);
+extern void secure_end (void);
 
 #endif /* WEECHAT_SECURE_H */

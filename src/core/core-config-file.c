@@ -1,8 +1,8 @@
 /*
- * core-config-file.c - configuration files/sections/options management
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2005-2006 Emmanuel Bouthenot <kolter@openics.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
- * Copyright (C) 2005-2006 Emmanuel Bouthenot <kolter@openics.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -19,6 +19,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Configuration files/sections/options management */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -311,7 +313,7 @@ config_file_arraylist_cmp_config_cb (void *data,
  */
 
 struct t_arraylist *
-config_file_get_configs_by_priority ()
+config_file_get_configs_by_priority (void)
 {
     struct t_arraylist *list;
     struct t_config_file *ptr_config;
@@ -633,7 +635,7 @@ config_file_option_insert_in_section (struct t_config_option *option)
  */
 
 struct t_config_option *
-config_file_option_malloc ()
+config_file_option_malloc (void)
 {
     struct t_config_option *new_option;
 
@@ -3283,6 +3285,12 @@ config_file_write_internal (struct t_config_file *config_file,
     if (fflush (config_file->file) != 0)
         goto error;
 
+    if (dir_file_compare (filename, filename2) == 0)
+    {
+        /* no changes in the config, don't write it on disk */
+        goto no_changes;
+    }
+
     /*
      * ensure the file is really written on the storage device;
      * this is disabled by default because it is really slow
@@ -3320,10 +3328,11 @@ config_file_write_internal (struct t_config_file *config_file,
     free (filename);
     free (filename2);
 
-    if (rc != 0)
-        return WEECHAT_CONFIG_WRITE_ERROR;
+    return (rc == 0) ? WEECHAT_CONFIG_WRITE_OK : WEECHAT_CONFIG_WRITE_ERROR;
 
-    return WEECHAT_CONFIG_WRITE_OK;
+no_changes:
+    rc = WEECHAT_CONFIG_WRITE_OK;
+    goto end;
 
 error:
     gui_chat_printf (NULL,
@@ -3332,6 +3341,10 @@ error:
                      filename);
     log_printf (_("%sError writing configuration file \"%s\""),
                 "", config_file->filename);
+    rc = WEECHAT_CONFIG_WRITE_ERROR;
+    goto end;
+
+end:
     if (config_file->file)
     {
         fclose (config_file->file);
@@ -3340,7 +3353,7 @@ error:
     unlink (filename2);
     free (filename);
     free (filename2);
-    return WEECHAT_CONFIG_WRITE_ERROR;
+    return rc;
 }
 
 /*
@@ -4150,7 +4163,7 @@ config_file_free (struct t_config_file *config_file)
  */
 
 void
-config_file_free_all ()
+config_file_free_all (void)
 {
     while (config_files)
     {
@@ -4497,7 +4510,7 @@ config_file_add_to_infolist (struct t_infolist *infolist,
  */
 
 void
-config_file_print_log ()
+config_file_print_log (void)
 {
     struct t_config_file *ptr_config_file;
     struct t_config_section *ptr_section;

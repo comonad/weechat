@@ -1,7 +1,7 @@
 /*
- * spell-command.c - spell checker commands
+ * SPDX-FileCopyrightText: 2013-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2013-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Spell checker commands */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -135,7 +137,7 @@ spell_enchant_dict_describe_cb (const char *lang_tag,
  */
 
 void
-spell_command_speller_list_dicts ()
+spell_command_speller_list_dicts (void)
 {
 #ifndef USE_ENCHANT
     char *country, *lang, *pos, *iso;
@@ -153,10 +155,14 @@ spell_command_speller_list_dicts ()
                     SPELL_PLUGIN_NAME);
 
 #ifdef USE_ENCHANT
-    enchant_broker_list_dicts (broker, spell_enchant_dict_describe_cb,
+    enchant_broker_list_dicts (spell_enchant_broker,
+                               spell_enchant_dict_describe_cb,
                                NULL);
 #else
     config = new_aspell_config ();
+#ifdef ASPELL_DICT_DIR
+    aspell_config_replace (config, "dict-dir", ASPELL_DICT_DIR);
+#endif
     list = get_aspell_dict_info_list (config);
     elements = aspell_dict_info_list_elements (list);
 
@@ -478,7 +484,7 @@ spell_command_cb (const void *pointer, void *data,
  */
 
 void
-spell_command_init ()
+spell_command_init (void)
 {
     weechat_hook_command (
         "spell",

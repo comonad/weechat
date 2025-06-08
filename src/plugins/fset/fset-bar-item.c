@@ -1,7 +1,7 @@
 /*
- * fset-bar-item.c - bar item for Fast Set plugin
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Bar item for Fast Set plugin */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -39,7 +41,7 @@ struct t_gui_bar_item *fset_bar_item_fset = NULL;
  */
 
 void
-fset_bar_item_update ()
+fset_bar_item_update (void)
 {
     weechat_bar_item_update (FSET_BAR_ITEM_NAME);
 }
@@ -231,7 +233,7 @@ fset_bar_item_fset_cb (const void *pointer, void *data,
  */
 
 int
-fset_bar_item_init ()
+fset_bar_item_init (void)
 {
     fset_bar_item_fset = weechat_bar_item_new (
         FSET_BAR_ITEM_NAME,
@@ -245,7 +247,7 @@ fset_bar_item_init ()
  */
 
 void
-fset_bar_item_end ()
+fset_bar_item_end (void)
 {
     weechat_bar_item_remove (fset_bar_item_fset);
     fset_bar_item_fset = NULL;

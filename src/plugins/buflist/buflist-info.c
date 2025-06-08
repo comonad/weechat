@@ -1,8 +1,8 @@
 /*
- * buflist-info.c - infolist hook for buflist plugin
+ * SPDX-FileCopyrightText: 2019 Simmo Saan <simmo.saan@gmail.com>
+ * SPDX-FileCopyrightText: 2019-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2019 Simmo Saan <simmo.saan@gmail.com>
- * Copyright (C) 2019-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -19,6 +19,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Infolist hook for buflist plugin */
 
 #include "../weechat-plugin.h"
 #include "buflist.h"
@@ -114,7 +116,7 @@ buflist_info_infolist_buflist_cb (const void *pointer, void *data,
  */
 
 void
-buflist_info_init ()
+buflist_info_init (void)
 {
     weechat_hook_infolist (
         "buflist", N_("list of buffers in a buflist bar item"),

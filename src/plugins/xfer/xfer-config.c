@@ -1,7 +1,7 @@
 /*
- * xfer-config.c - xfer configuration options (file xfer.conf)
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Xfer configuration options (file xfer.conf) */
 
 #include <stdlib.h>
 #include <limits.h>
@@ -119,7 +121,7 @@ xfer_config_reload (const void *pointer, void *data,
  */
 
 int
-xfer_config_init ()
+xfer_config_init (void)
 {
     xfer_config_file = weechat_config_new (XFER_CONFIG_PRIO_NAME,
                                            &xfer_config_reload, NULL, NULL);
@@ -418,7 +420,7 @@ xfer_config_init ()
  */
 
 int
-xfer_config_read ()
+xfer_config_read (void)
 {
     return weechat_config_read (xfer_config_file);
 }
@@ -428,7 +430,7 @@ xfer_config_read ()
  */
 
 int
-xfer_config_write ()
+xfer_config_write (void)
 {
     return weechat_config_write (xfer_config_file);
 }

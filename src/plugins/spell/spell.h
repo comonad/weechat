@@ -1,6 +1,8 @@
 /*
- * Copyright (C) 2006 Emmanuel Bouthenot <kolter@openics.org>
- * Copyright (C) 2006-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2006 Emmanuel Bouthenot <kolter@openics.org>
+ * SPDX-FileCopyrightText: 2006-2025 Sébastien Helleu <flashcode@flashtux.org>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -38,7 +40,7 @@ struct t_spell_code
 };
 
 #ifdef USE_ENCHANT
-extern EnchantBroker *broker;
+extern EnchantBroker *spell_enchant_broker;
 #endif /* USE_ENCHANT */
 
 extern struct t_weechat_plugin *weechat_spell_plugin;

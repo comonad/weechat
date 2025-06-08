@@ -1,12 +1,13 @@
+// SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+// SPDX-FileCopyrightText: 2021-2025 Иван Пешић <ivan.pesic@gmail.com>
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 = WeeChat водич за програмере
 :author: Sébastien Helleu
 :email: flashcode@flashtux.org
 :lang: sr
 include::includes/attributes-sr.adoc[]
-
-Превод:
-
-* Иван Пешић (<ivan.pesic@gmail.com>), 2025.
 
 Ово упутство описује WeeChat чет клијент и део је програма WeeChat.
 
@@ -90,13 +91,33 @@ qweechat::
 |       typing/      | Typing додатак.
 |       xfer/        | Xfer додатак (IRC DCC фајл/разговор).
 | tests/             | Тестови.
-|    scripts/        | Тестови за API скриптовања.
-|       python/      | Python скрипте за генерисање и покретање тестова за API скриптовања.
+// TRANSLATION MISSING
+|    fuzz/           | Fuzz testing.
+// TRANSLATION MISSING
+|       core/        | Fuzz testing for core functions.
 |    unit/           | Unit тестови.
 |       core/        | Unit тестови за функције језгра.
+// TRANSLATION MISSING
+|          hook/     | Unit tests for hook functions.
 |       gui/         | Unit тестови за функције интерфејса.
+// TRANSLATION MISSING
+|          curses/   | Unit tests for Curses interface functions.
+|       scripts/     | Тестови за API скриптовања.
+|          python/   | Python скрипте за генерисање и покретање тестова за API скриптовања.
 |       plugins/     | Unit тестови за додатке.
+// TRANSLATION MISSING
+|          alias/    | Unit tests for alias plugin.
 |          irc/      | Unit тестови за IRC додатак.
+// TRANSLATION MISSING
+|          logger/   | Unit tests for logger plugin.
+// TRANSLATION MISSING
+|          relay/    | Unit tests for relay plugin.
+// TRANSLATION MISSING
+|          trigger/  | Unit tests for trigger plugin.
+// TRANSLATION MISSING
+|          typing/   | Unit tests for typing plugin.
+// TRANSLATION MISSING
+|          xfer/     | Unit tests for xfer plugin.
 | doc/               | Документација.
 | po/                | Фајлови превода (gettext).
 | debian/            | Debian паковање.
@@ -403,121 +424,155 @@ WeeChat „језгро” се налази у следећим директо�
 
 [width="100%", cols="2m,3", options="header"]
 |===
-| Путања/фајл                                | Опис
-| tests/                                     | Корен тестова.
-|    tests.cpp                               | Програм који се користи за извршавање свих тестова.
-|    tests-record.cpp                        | Бележење и претрага у приказаним порукама.
-|    scripts/                                | Корен тестова за API скриптовања.
-|       test-scripts.cpp                     | Програм који се користи за извршавање тестова API скриптовања.
-|       python/                              | Python скрипте које генеришу и покрећу тестове API скриптовања.
-|          testapigen.py                     | Python скрипта која генерише скрипте на свим језицима за тестирање API скриптовања.
-|          testapi.py                        | Python скрипта са тестовима API скриптовања, користи је скрипта testapigen.py.
-|          unparse.py                        | Конверзија Python кода у остале језике, користи је скрипта testapigen.py.
-|    unit/                                   | Корен unit тестова.
-|       test-plugins.cpp                     | Тестови: plugins.
-|       test-plugin-api-info.cpp             | Тестови: инфо функције API додатака.
-|       test-plugin-config.cpp               | Тестови: функције конфигурације додатка.
-|       core/                                | Корен unit тестова језгра.
-|          test-core-arraylist.cpp           | Тестови: arraylists.
-|          test-core-calc.cpp                | Тестови: калкулација израза.
-|          test-core-command.cpp             | Тестови: команде.
-|          test-core-config-file.cpp         | Тестови: конфигурациони фајлови.
-|          test-core-crypto.cpp              | Тестови: криптографске функције.
-|          test-core-dir.cpp                 | Тестови: функције директоријума/фајла.
-|          test-core-eval.cpp                | Тестови: израчунавање израза.
-|          test-core-hashtable.cpp           | Тестови: hashtables.
-|          test-core-hdata.cpp               | Тестови: hdata.
-|          test-core-hook.cpp                | Тестови: куке.
-|          test-core-infolist.cpp            | Тестови: infolists.
-|          test-core-input.cpp               | Тестови: функције за унос.
-|          test-core-list.cpp                | Тестови: листе.
-|          test-core-network.cpp             | Тестови: мрежне функције.
-|          test-core-secure.cpp              | Тестови: обезбеђени подаци.
-|          test-core-signal.cpp              | Тестови: сигнали.
-|          test-core-string.cpp              | Тестови: стрингови.
-|          test-core-url.cpp                 | Тестови: URL адресе.
-|          test-core-utf8.cpp                | Тестови: UTF-8.
-|          test-core-util.cpp                | Тестови: помоћне функције.
-|          test-core-sys.cpp                 | Тестови: системске функције.
-|          hook/                             | Корен unit тестова за куке.
-|             test-hook-command.cpp          | Тестови: куке „command”.
-|             test-hook-command-run.cpp      | Тестови: куке „command_run”.
-|             test-hook-completion.cpp       | Тестови: куке „completion”.
-|             test-hook-config.cpp           | Тестови: куке „config”.
-|             test-hook-connect.cpp          | Тестови: куке „connect”.
-|             test-hook-fd.cpp               | Тестови: куке „fd”.
-|             test-hook-focus.cpp            | Тестови: куке „focus”.
-|             test-hook-hdata.cpp            | Тестови: куке „hdata”.
-|             test-hook-hsignal.cpp          | Тестови: куке „hsignal”.
-|             test-hook-info-hashtable.cpp   | Тестови: куке „info_hashtable”.
-|             test-hook-info.cpp             | Тестови: куке „info”.
-|             test-hook-infolist.cpp         | Тестови: куке „infolist”.
-|             test-hook-line.cpp             | Тестови: куке „line”.
-|             test-hook-modifier.cpp         | Тестови: куке „modifier”.
-|             test-hook-print.cpp            | Тестови: куке „print”.
-|             test-hook-process.cpp          | Тестови: куке „process”.
-|             test-hook-signal.cpp           | Тестови: куке „signal”.
-|             test-hook-timer.cpp            | Тестови: куке „timer”.
-|             test-hook-url.cpp              | Тестови: куке „url”.
-|       gui/                                 | Корен unit тестова интерфејса.
-|          test-gui-bar-window.cpp           | Тестови: функције прозора траке.
-|          test-gui-buffer.cpp               | Тестови: бафер функције.
-|          test-gui-chat.cpp                 | Тестови: чет функције.
-|          test-gui-color.cpp                | Тестови: боје.
-|          test-gui-filter.cpp               | Тестови: филтери.
-|          test-gui-hotlist.cpp              | Тестови: функције врућих листи.
-|          test-gui-input.cpp                | Тестови: улазне функције.
-|          test-gui-key.cpp                  | Тестови: тастери.
-|          test-gui-line.cpp                 | Тестови: линије.
-|          test-gui-nick.cpp                 | Тестови: надимци.
-|          test-gui-nicklist.cpp             | Тестови: функције листе надимака.
-|          curses/                           | Корен unit тестова за Curses интерфејс.
-|             test-gui-curses-mouse.cpp      | Тестови: миш (Curses интерфејс).
-|       plugins/                             | Корен unit тестова додатака.
-|          irc/                              | Корен unit тестова IRC додатка.
-|             test-irc-batch.cpp             | Тестови: IRC пакетни догађаји.
-|             test-irc-buffer.cpp            | Тестови: IRC бафери.
-|             test-irc-channel.cpp           | Тестови: IRC канали.
-|             test-irc-color.cpp             | Тестови: IRC боје.
-|             test-irc-command.cpp           | Тестови: IRC команде.
-|             test-irc-config.cpp            | Тестови: IRC конфигурација.
-|             test-irc-ctcp.cpp              | Тестови: IRC CTCP.
-|             test-irc-ignore.cpp            | Тестови: IRC игнорисања.
-|             test-irc-info.cpp              | Тестови: IRC информације.
-|             test-irc-join.cpp              | Тестови: IRC функције приступања.
-|             test-irc-list.cpp              | Тестови: IRC бафер за одговор на /list команду.
-|             test-irc-message.cpp           | Тестови: IRC поруке.
-|             test-irc-mode.cpp              | Тестови: IRC режими.
-|             test-irc-nick.cpp              | Тестови: IRC надимци.
-|             test-irc-protocol.cpp          | Тестови: IRC протокол.
-|             test-irc-sasl.cpp              | Тестови: SASL аутентификација са IRC протоколом.
-|             test-irc-server.cpp            | Тестови: IRC сервер.
-|             test-irc-tag.cpp               | Тестови: IRC ознаке порука.
-|          logger/                           | Корен unit тестова за logger додатак.
-|             test-logger.cpp                | Тестови: logger.
-|             test-logger-backlog.cpp        | Тестови: logger заостатак.
-|             test-logger-tail.cpp           | Тестови: logger tail функције.
-|          trigger/                          | Корен unit тестова за окидач додатак.
-|             test-trigger.cpp               | Тестови: окидачи.
-|             test-trigger-config.cpp        | Тестови: конфигурација окидача.
-|          typing/                           | Корен unit тестова за typing додатак.
-|             test-typing.cpp                | Тестови: typing.
-|             test-typing-status.cpp         | Тестови: typing статус.
-|          relay/                            | Корен unit тестова за Релеј додатак.
-|             test-relay-auth.cpp            | Тестови: аутентификација клијената.
-|             test-relay-http.cpp            | Тестови: HTTP функције за Релеј додатак.
-|             test-relay-raw.cpp             | Тестови: функције сирових порука за Релеј додатак.
-|             test-relay-remote.cpp          | Тестови: удаљене функције за Релеј додатак.
-|             test-relay-websocket.cpp       | Тестови: websocket функције за Релеј додатак.
-|             api/                           | Корен unit тестова за Релеј „api” протокол.
-|                test-relay-api.cpp          | Тестови: Релеј „api” протокол: опште функције.
-|                test-relay-api-msg.cpp      | Тестови: Релеј „api” протокол: поруке.
-|                test-relay-api-protocol.cpp | Тестови: Релеј „api” протокол: протокол.
-|             irc/                           | Корен unit тестова за Релеј „irc” протокол.
-|                test-relay-irc.cpp          | Тестови: Релеј „irc” протокол.
-|          xfer/                             | Корен unit тестова за Xfer додатак.
-|             test-xfer-file.cpp             | Тестови: фајл функције.
-|             test-xfer-network.cpp          | Тестови: мрежне функције.
+| Путања/фајл                                     | Опис
+| tests/                                          | Корен тестова.
+// TRANSLATION MISSING
+|    fuzz/                                        | Root of fuzz testing.
+// TRANSLATION MISSING
+|       ossfuzz.sh                                | Build script for https://github.com/google/oss-fuzz[OSS-Fuzz ^↗^^].
+// TRANSLATION MISSING
+|       core/                                     | Root of fuzz testing for core.
+// TRANSLATION MISSING
+|          calc-fuzzer.c                          | Fuzz testing: калкулација израза.
+// TRANSLATION MISSING
+|          crypto-fuzzer.c                        | Fuzz testing: криптографске функције.
+// TRANSLATION MISSING
+|          secure-fuzzer.c                        | Fuzz testing: secured data.
+// TRANSLATION MISSING
+|          string-fuzzer.c                        | Fuzz testing: стрингови.
+// TRANSLATION MISSING
+|          utf8-fuzzer.c                          | Fuzz testing: UTF-8.
+// TRANSLATION MISSING
+|          util-fuzzer.c                          | Fuzz testing: utility functions.
+|    unit/                                        | Корен unit тестова.
+|       tests.cpp                                 | Програм који се користи за извршавање свих тестова.
+|       tests-record.cpp                          | Бележење и претрага у приказаним порукама.
+|       core/                                     | Корен unit тестова језгра.
+|          test-core-arraylist.cpp                | Тестови: arraylists.
+|          test-core-calc.cpp                     | Тестови: калкулација израза.
+|          test-core-command.cpp                  | Тестови: команде.
+|          test-core-config-file.cpp              | Тестови: конфигурациони фајлови.
+|          test-core-crypto.cpp                   | Тестови: криптографске функције.
+|          test-core-dir.cpp                      | Тестови: функције директоријума/фајла.
+|          test-core-eval.cpp                     | Тестови: израчунавање израза.
+|          test-core-hashtable.cpp                | Тестови: hashtables.
+|          test-core-hdata.cpp                    | Тестови: hdata.
+|          test-core-hook.cpp                     | Тестови: куке.
+|          test-core-infolist.cpp                 | Тестови: infolists.
+|          test-core-input.cpp                    | Тестови: функције за унос.
+|          test-core-list.cpp                     | Тестови: листе.
+|          test-core-network.cpp                  | Тестови: мрежне функције.
+|          test-core-secure.cpp                   | Тестови: обезбеђени подаци.
+|          test-core-signal.cpp                   | Тестови: сигнали.
+|          test-core-string.cpp                   | Тестови: стрингови.
+|          test-core-sys.cpp                      | Тестови: системске функције.
+|          test-core-url.cpp                      | Тестови: URL адресе.
+|          test-core-utf8.cpp                     | Тестови: UTF-8.
+|          test-core-util.cpp                     | Тестови: помоћне функције.
+|          hook/                                  | Корен unit тестова за куке.
+|             test-hook-command.cpp               | Тестови: куке „command”.
+|             test-hook-command-run.cpp           | Тестови: куке „command_run”.
+|             test-hook-completion.cpp            | Тестови: куке „completion”.
+|             test-hook-config.cpp                | Тестови: куке „config”.
+|             test-hook-connect.cpp               | Тестови: куке „connect”.
+|             test-hook-fd.cpp                    | Тестови: куке „fd”.
+|             test-hook-focus.cpp                 | Тестови: куке „focus”.
+|             test-hook-hdata.cpp                 | Тестови: куке „hdata”.
+|             test-hook-hsignal.cpp               | Тестови: куке „hsignal”.
+|             test-hook-info-hashtable.cpp        | Тестови: куке „info_hashtable”.
+|             test-hook-info.cpp                  | Тестови: куке „info”.
+|             test-hook-infolist.cpp              | Тестови: куке „infolist”.
+|             test-hook-line.cpp                  | Тестови: куке „line”.
+|             test-hook-modifier.cpp              | Тестови: куке „modifier”.
+|             test-hook-print.cpp                 | Тестови: куке „print”.
+|             test-hook-process.cpp               | Тестови: куке „process”.
+|             test-hook-signal.cpp                | Тестови: куке „signal”.
+|             test-hook-timer.cpp                 | Тестови: куке „timer”.
+|             test-hook-url.cpp                   | Тестови: куке „url”.
+|       gui/                                      | Корен unit тестова интерфејса.
+// TRANSLATION MISSING
+|          test-gui-bar-item-custom.cpp           | Tests: custom bar item functions.
+// TRANSLATION MISSING
+|          test-gui-bar-item.cpp                  | Tests: bar item functions.
+|          test-gui-bar-window.cpp                | Тестови: функције прозора траке.
+// TRANSLATION MISSING
+|          test-gui-bar.cpp                       | Tests: bar functions.
+|          test-gui-buffer.cpp                    | Тестови: бафер функције.
+|          test-gui-chat.cpp                      | Тестови: чет функције.
+|          test-gui-color.cpp                     | Тестови: боје.
+|          test-gui-filter.cpp                    | Тестови: филтери.
+|          test-gui-hotlist.cpp                   | Тестови: функције врућих листи.
+|          test-gui-input.cpp                     | Тестови: улазне функције.
+|          test-gui-key.cpp                       | Тестови: тастери.
+|          test-gui-line.cpp                      | Тестови: линије.
+|          test-gui-nick.cpp                      | Тестови: надимци.
+|          test-gui-nicklist.cpp                  | Тестови: функције листе надимака.
+|          curses/                                | Корен unit тестова за Curses интерфејс.
+|             test-gui-curses-mouse.cpp           | Тестови: миш (Curses интерфејс).
+|       scripts/                                  | Корен тестова за API скриптовања.
+|          test-scripts.cpp                       | Програм који се користи за извршавање тестова API скриптовања.
+|          python/                                | Python скрипте које генеришу и покрећу тестове API скриптовања.
+|             testapigen.py                       | Python скрипта која генерише скрипте на свим језицима за тестирање API скриптовања.
+|             testapi.py                          | Python скрипта са тестовима API скриптовања, користи је скрипта testapigen.py.
+|             unparse.py                          | Конверзија Python кода у остале језике, користи је скрипта testapigen.py.
+|       plugins/                                  | Корен unit тестова додатака.
+|          test-plugin-config.cpp                 | Тестови: функције конфигурације додатка.
+|          test-plugin-api-info.cpp               | Тестови: инфо функције API додатака.
+|          test-plugins.cpp                       | Тестови: plugins.
+// TRANSLATION MISSING
+|          alias/                                 | Root of unit tests for alias plugin.
+// TRANSLATION MISSING
+|             test-alias.cpp                      | Tests: aliases.
+|          irc/                                   | Корен unit тестова IRC додатка.
+|             test-irc-batch.cpp                  | Тестови: IRC пакетни догађаји.
+|             test-irc-buffer.cpp                 | Тестови: IRC бафери.
+|             test-irc-channel.cpp                | Тестови: IRC канали.
+|             test-irc-color.cpp                  | Тестови: IRC боје.
+|             test-irc-command.cpp                | Тестови: IRC команде.
+|             test-irc-config.cpp                 | Тестови: IRC конфигурација.
+|             test-irc-ctcp.cpp                   | Тестови: IRC CTCP.
+|             test-irc-ignore.cpp                 | Тестови: IRC игнорисања.
+|             test-irc-info.cpp                   | Тестови: IRC информације.
+|             test-irc-join.cpp                   | Тестови: IRC функције приступања.
+|             test-irc-list.cpp                   | Тестови: IRC бафер за одговор на /list команду.
+|             test-irc-message.cpp                | Тестови: IRC поруке.
+|             test-irc-mode.cpp                   | Тестови: IRC режими.
+|             test-irc-nick.cpp                   | Тестови: IRC надимци.
+|             test-irc-protocol.cpp               | Тестови: IRC протокол.
+|             test-irc-sasl.cpp                   | Тестови: SASL аутентификација са IRC протоколом.
+|             test-irc-server.cpp                 | Тестови: IRC сервер.
+|             test-irc-tag.cpp                    | Тестови: IRC ознаке порука.
+|          logger/                                | Корен unit тестова за logger додатак.
+|             test-logger.cpp                     | Тестови: logger.
+|             test-logger-backlog.cpp             | Тестови: logger заостатак.
+|             test-logger-tail.cpp                | Тестови: logger tail функције.
+|          relay/                                 | Корен unit тестова за Релеј додатак.
+|             test-relay-auth.cpp                 | Тестови: аутентификација клијената.
+|             test-relay-http.cpp                 | Тестови: HTTP функције за Релеј додатак.
+|             test-relay-raw.cpp                  | Тестови: функције сирових порука за Релеј додатак.
+|             test-relay-remote.cpp               | Тестови: удаљене функције за Релеј додатак.
+|             test-relay-websocket.cpp            | Тестови: websocket функције за Релеј додатак.
+|             api/                                | Корен unit тестова за Релеј „api” протокол.
+|                test-relay-api.cpp               | Тестови: Релеј „api” протокол: опште функције.
+|                test-relay-api-msg.cpp           | Тестови: Релеј „api” протокол: поруке.
+|                test-relay-api-protocol.cpp      | Тестови: Релеј „api” протокол: протокол.
+// TRANSLATION MISSING
+|                remote/                          | Tests: Relay "api" protocol: remote functions.
+// TRANSLATION MISSING
+|                   test-relay-remote-event.cpp   | Tests: Relay "api" protocol: remote events.
+// TRANSLATION MISSING
+|                   test-relay-remote-network.cpp | Tests: Relay "api" protocol: remote network.
+|             irc/                                | Корен unit тестова за Релеј „irc” протокол.
+|                test-relay-irc.cpp               | Тестови: Релеј „irc” протокол.
+|          trigger/                               | Корен unit тестова за окидач додатак.
+|             test-trigger.cpp                    | Тестови: окидачи.
+|             test-trigger-config.cpp             | Тестови: конфигурација окидача.
+|          typing/                                | Корен unit тестова за typing додатак.
+|             test-typing.cpp                     | Тестови: typing.
+|             test-typing-status.cpp              | Тестови: typing статус.
+|          xfer/                                  | Корен unit тестова за Xfer додатак.
+|             test-xfer-file.cpp                  | Тестови: фајл функције.
+|             test-xfer-network.cpp               | Тестови: мрежне функције.
 |===
 
 [[documentation_translations]]
@@ -563,20 +618,30 @@ WeeChat „језгро” се налази у следећим директо�
 
 * Ваши коментари, имена променљивих, ... у изворном коду морају бити написани *само* на енглеском језику (није дозвољена употреба ниједног другог језика).
 * Употребите заглавље ауторских права у сваком новом изворном фајлу са:
-** кратким описом фајла (једна линија)
-** датумом,
-** именом,
-** имејл адресом,
-** лиценцом.
+** датумом
+** именом
+** имејл адресом
+** лиценцом
+** кратким описом фајла (једна линија).
+
+Ауторска права и лиценца морају да се поставе употребом SPDX (System Package Data Exchange),
+следећи најбољу праксу у REUSE Software
+(погледајте https://reuse.software/spec/[REUSE спецификацију ^↗^^]).
+
+Сви фајлови у репозиторијуу морају да имају исправне информације о ауторским правима
+и лиценцирању. +
+Када информације не могу да се поставе у сам фајл, можете да употребите REUSE.toml фајл
+у корену стабла пројекта.
 
 Пример у језику C:
 
+// REUSE-IgnoreStart
 [source,c]
 ----
 /*
- * weechat.c - core functions for WeeChat
+ * SPDX-FileCopyrightText: 2025 Your Name <your@email.com>
  *
- * Copyright (C) 2025 Your Name <your@email.com>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -593,7 +658,10 @@ WeeChat „језгро” се налази у следећим директо�
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Core functions for WeeChat */
 ----
+// REUSE-IgnoreEnd
 
 [[coding_c_style]]
 === C стил
@@ -1192,9 +1260,15 @@ server->hook_timer_sasl = weechat_hook_timer (timeout * 1000,
   debian-stable/*
 | Debian паковање
 
-| tests
-| tests/*
-| Тестови
+| tests/fuzz
+| tests/fuzz/*
+// TRANSLATION MISSING
+| Fuzz testing
+
+| tests/unit
+| tests/unit/*
+// TRANSLATION MISSING
+| Unit tests
 
 | doc
 | doc/*

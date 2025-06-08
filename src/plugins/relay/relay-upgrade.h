@@ -1,5 +1,7 @@
 /*
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -32,6 +34,6 @@ enum t_relay_upgrade_type
 };
 
 extern int relay_upgrade_save (int force_disconnected_state);
-extern int relay_upgrade_load ();
+extern int relay_upgrade_load (void);
 
 #endif /* WEECHAT_PLUGIN_RELAY_UPGRADE_H */

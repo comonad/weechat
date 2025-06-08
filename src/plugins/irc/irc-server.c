@@ -1,9 +1,9 @@
 /*
- * irc-server.c - I/O communication with IRC servers
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2005-2010 Emmanuel Bouthenot <kolter@openics.org>
+ * SPDX-FileCopyrightText: 2012 Simon Arlott
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
- * Copyright (C) 2005-2010 Emmanuel Bouthenot <kolter@openics.org>
- * Copyright (C) 2012 Simon Arlott
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -20,6 +20,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* I/O communication with IRC servers */
 
 #include <stdlib.h>
 #include <stddef.h>
@@ -2422,7 +2424,7 @@ irc_server_free (struct t_irc_server *server)
  */
 
 void
-irc_server_free_all ()
+irc_server_free_all (void)
 {
     /* for each server in memory, remove it */
     while (irc_servers)
@@ -3480,7 +3482,7 @@ irc_server_msgq_add_buffer (struct t_irc_server *server, const char *buffer)
  */
 
 void
-irc_server_msgq_flush ()
+irc_server_msgq_flush (void)
 {
     struct t_irc_message *next;
     char *ptr_data, *new_msg, *new_msg2, *ptr_msg, *ptr_msg2, *pos;
@@ -4849,7 +4851,7 @@ irc_server_create_buffer (struct t_irc_server *server)
  */
 
 char *
-irc_server_fingerprint_str_sizes ()
+irc_server_fingerprint_str_sizes (void)
 {
     char str_sizes[1024], str_one_size[128];
     int i;
@@ -5857,7 +5859,7 @@ irc_server_disconnect (struct t_irc_server *server, int switch_address,
  */
 
 void
-irc_server_disconnect_all ()
+irc_server_disconnect_all (void)
 {
     struct t_irc_server *ptr_server;
 
@@ -6986,7 +6988,7 @@ irc_server_add_to_infolist (struct t_infolist *infolist,
  */
 
 void
-irc_server_print_log ()
+irc_server_print_log (void)
 {
     struct t_irc_server *ptr_server;
     struct t_irc_channel *ptr_channel;
@@ -7369,9 +7371,9 @@ irc_server_print_log ()
         weechat_log_printf ("  away_time . . . . . . . . : %lld", (long long)ptr_server->away_time);
         weechat_log_printf ("  lag . . . . . . . . . . . : %d", ptr_server->lag);
         weechat_log_printf ("  lag_displayed . . . . . . : %d", ptr_server->lag_displayed);
-        weechat_log_printf ("  lag_check_time. . . . . . : tv_sec:%d, tv_usec:%d",
-                            ptr_server->lag_check_time.tv_sec,
-                            ptr_server->lag_check_time.tv_usec);
+        weechat_log_printf ("  lag_check_time. . . . . . : tv_sec:%lld, tv_usec:%ld",
+                            (long long)(ptr_server->lag_check_time.tv_sec),
+                            (long)(ptr_server->lag_check_time.tv_usec));
         weechat_log_printf ("  lag_next_check. . . . . . : %lld", (long long)ptr_server->lag_next_check);
         weechat_log_printf ("  lag_last_refresh. . . . . : %lld", (long long)ptr_server->lag_last_refresh);
         weechat_log_printf ("  cmd_list_regexp . . . . . : %p", ptr_server->cmd_list_regexp);

@@ -1,7 +1,7 @@
 /*
- * plugin.c - WeeChat plugins management (load/unload dynamic C libraries)
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* WeeChat plugins management (load/unload dynamic C libraries) */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -691,6 +693,7 @@ plugin_load (const char *filename, int init_plugin, int argc, char **argv)
         new_plugin->file_get_content = &dir_file_get_content;
         new_plugin->file_copy = &dir_file_copy;
         new_plugin->file_compress = &dir_file_compress;
+        new_plugin->file_compare = &dir_file_compare;
 
         new_plugin->util_timeval_cmp = &util_timeval_cmp;
         new_plugin->util_timeval_diff = &util_timeval_diff;
@@ -1295,7 +1298,7 @@ plugin_unload_name (const char *name)
  */
 
 void
-plugin_unload_all ()
+plugin_unload_all (void)
 {
     int plugins_loaded;
 
@@ -1349,7 +1352,7 @@ plugin_reload_name (const char *name, int argc, char **argv)
  */
 
 void
-plugin_display_short_list ()
+plugin_display_short_list (void)
 {
     char **buf;
     struct t_weechat_plugin *ptr_plugin;
@@ -1413,7 +1416,7 @@ plugin_init (char *force_plugin_autoload, int argc, char *argv[])
  */
 
 void
-plugin_end ()
+plugin_end (void)
 {
     /* write plugins configuration options */
     plugin_config_write ();
@@ -1529,7 +1532,7 @@ plugin_add_to_infolist (struct t_infolist *infolist,
  */
 
 void
-plugin_print_log ()
+plugin_print_log (void)
 {
     struct t_weechat_plugin *ptr_plugin;
 

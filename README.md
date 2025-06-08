@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+
 # WeeChat
 
 <p align="center">
@@ -13,6 +19,7 @@
 
 [![CI](https://github.com/weechat/weechat/workflows/CI/badge.svg)](https://github.com/weechat/weechat/actions)
 [![Code coverage](https://codecov.io/gh/weechat/weechat/branch/main/graph/badge.svg)](https://codecov.io/gh/weechat/weechat)
+[![REUSE status](https://api.reuse.software/badge/github.com/weechat/weechat)](https://api.reuse.software/info/github.com/weechat/weechat)
 
 **WeeChat** (Wee Enhanced Environment for Chat) is a free chat client, fast and light, designed for many operating systems.\
 It is highly customizable and extensible with scripts.
@@ -48,6 +55,7 @@ WeeChat is following a "practical" semantic versioning, see file [CONTRIBUTING.m
 
 ## Copyright
 
+<!-- REUSE-IgnoreStart -->
 Copyright © 2003-2025 [Sébastien Helleu](https://github.com/flashcode)
 
 This file is part of WeeChat, the extensible chat client.
@@ -64,3 +72,4 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
+<!-- REUSE-IgnoreEnd -->

@@ -1,7 +1,7 @@
 /*
- * core-hdata.c - direct access to WeeChat data using hashtables
+ * SPDX-FileCopyrightText: 2011-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2011-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Direct access to WeeChat data using hashtables */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -1244,10 +1246,10 @@ hdata_set (struct t_hdata *hdata, void *pointer, const char *name,
            const char *value)
 {
     struct t_hdata_var *var;
-    void *ptr;
     char **ptr_string, *error;
     long number;
     long long number_longlong;
+    unsigned long ptr;
     int rc;
 
     if (!hdata->update_pending)
@@ -1307,10 +1309,10 @@ hdata_set (struct t_hdata *hdata, void *pointer, const char *name,
         case WEECHAT_HDATA_POINTER:
             if (value)
             {
-                rc = sscanf (value, "%p", &ptr);
+                rc = sscanf (value, "%lx", &ptr);
                 if ((rc != EOF) && (rc != 0))
                 {
-                    *((void **)(pointer + var->offset)) = ptr;
+                    *((void **)(pointer + var->offset)) = (void *)ptr;
                     return 1;
                 }
             }
@@ -1467,7 +1469,7 @@ hdata_free_all_plugin (struct t_weechat_plugin *plugin)
  */
 
 void
-hdata_free_all ()
+hdata_free_all (void)
 {
     hashtable_remove_all (weechat_hdata);
 }
@@ -1540,7 +1542,7 @@ hdata_print_log_map_cb (void *data, struct t_hashtable *hashtable,
  */
 
 void
-hdata_print_log ()
+hdata_print_log (void)
 {
     hashtable_map (weechat_hdata, &hdata_print_log_map_cb, NULL);
 }
@@ -1565,7 +1567,7 @@ hdata_free_hdata_cb (struct t_hashtable *hashtable,
  */
 
 void
-hdata_init ()
+hdata_init (void)
 {
     weechat_hdata = hashtable_new (32,
                                    WEECHAT_HASHTABLE_STRING,
@@ -1580,7 +1582,7 @@ hdata_init ()
  */
 
 void
-hdata_end ()
+hdata_end (void)
 {
     hdata_free_all ();
     hashtable_free (weechat_hdata);

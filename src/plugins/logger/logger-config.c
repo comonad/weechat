@@ -1,7 +1,7 @@
 /*
- * logger-config.c - logger configuration options (file logger.conf)
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Logger configuration options (file logger.conf) */
 
 #include <stdlib.h>
 #include <string.h>
@@ -489,7 +491,7 @@ logger_config_get_mask (const char *name)
  */
 
 int
-logger_config_init ()
+logger_config_init (void)
 {
     logger_config_file = weechat_config_new (LOGGER_CONFIG_PRIO_NAME,
                                              NULL, NULL, NULL);
@@ -748,7 +750,7 @@ logger_config_init ()
  */
 
 int
-logger_config_read ()
+logger_config_read (void)
 {
     int rc;
 
@@ -766,7 +768,7 @@ logger_config_read ()
  */
 
 int
-logger_config_write ()
+logger_config_write (void)
 {
     return weechat_config_write (logger_config_file);
 }
@@ -776,7 +778,7 @@ logger_config_write ()
  */
 
 void
-logger_config_free ()
+logger_config_free (void)
 {
     weechat_config_free (logger_config_file);
     logger_config_file = NULL;

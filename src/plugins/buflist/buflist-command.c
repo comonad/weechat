@@ -1,7 +1,7 @@
 /*
- * buflist-command.c - buflist command
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Buflist command */
 
 #include <stdlib.h>
 
@@ -99,7 +101,7 @@ buflist_command_buflist (const void *pointer, void *data,
  */
 
 void
-buflist_command_init ()
+buflist_command_init (void)
 {
     weechat_hook_command (
         "buflist",
@@ -163,6 +165,8 @@ buflist_command_init ()
                "buffers with same number"),
             N_("    - ${number2}: indented number, for example \" 1\" if there "
                "are between 10 and 99 buffers"),
+            N_("    - ${number_zero}: like ${number} but the number is zero-padded"),
+            N_("    - ${number_zero2}: like ${number2} but the number is zero-padded"),
             N_("    - ${number_displayed}: \"1\" if the number is displayed, "
                "otherwise \"0\""),
             N_("    - ${indent}: indentation for name (channel, private and list "

@@ -1,6 +1,8 @@
 #
-# Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
-# Copyright (C) 2009 Emmanuel Bouthenot <kolter@openics.org>
+# SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+# SPDX-FileCopyrightText: 2009 Emmanuel Bouthenot <kolter@openics.org>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
 #
 # This file is part of WeeChat, the extensible chat client.
 #
@@ -36,6 +38,7 @@ if(ENABLE_MAN OR ENABLE_DOC)
   if(ASCIIDOCTOR_FOUND)
     # common asciidoctor arguments
     set(ASCIIDOCTOR_ARGS
+      -v
       -a experimental
       -a reproducible
       -a "prewrap!"

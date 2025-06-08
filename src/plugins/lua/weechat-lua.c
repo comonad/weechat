@@ -1,8 +1,8 @@
 /*
- * weechat-lua.c - lua plugin for WeeChat
+ * SPDX-FileCopyrightText: 2006-2007 Emmanuel Bouthenot <kolter@openics.org>
+ * SPDX-FileCopyrightText: 2006-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2006-2007 Emmanuel Bouthenot <kolter@openics.org>
- * Copyright (C) 2006-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -19,6 +19,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Lua plugin for WeeChat */
 
 #undef _
 
@@ -186,7 +188,7 @@ weechat_lua_tohashtable (lua_State *interpreter, int index, int size,
  */
 
 void
-weechat_lua_output_flush ()
+weechat_lua_output_flush (void)
 {
     const char *ptr_command;
     char *temp_buffer, *command;
@@ -838,7 +840,7 @@ weechat_lua_reload_name (const char *name)
  */
 
 void
-weechat_lua_unload_all ()
+weechat_lua_unload_all (void)
 {
     while (lua_scripts)
     {

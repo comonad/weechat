@@ -1,7 +1,7 @@
 /*
- * core-upgrade.c - save/restore session data of WeeChat core
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Save/restore session data of WeeChat core */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -376,7 +378,7 @@ upgrade_weechat_save_layout_window (struct t_upgrade_file *upgrade_file)
  */
 
 int
-upgrade_weechat_save ()
+upgrade_weechat_save (void)
 {
     int rc;
     struct t_upgrade_file *upgrade_file;
@@ -904,7 +906,7 @@ upgrade_weechat_read_cb (const void *pointer, void *data,
  */
 
 int
-upgrade_weechat_load ()
+upgrade_weechat_load (void)
 {
     int rc;
     struct t_upgrade_file *upgrade_file;
@@ -977,7 +979,7 @@ upgrade_weechat_remove_file_cb (void *data, const char *filename)
  */
 
 void
-upgrade_weechat_end ()
+upgrade_weechat_end (void)
 {
     struct timeval tv_now;
     long long time_diff;

@@ -1,5 +1,7 @@
 /*
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -22,7 +24,7 @@
 
 #define FSET_MOUSE_HSIGNAL "fset_mouse"
 
-extern int fset_mouse_init ();
-extern void fset_mouse_end ();
+extern int fset_mouse_init (void);
+extern void fset_mouse_end (void);
 
 #endif /* WEECHAT_PLUGIN_FSET_MOUSE_H */

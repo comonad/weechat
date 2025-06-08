@@ -1,7 +1,7 @@
 /*
- * typing-bar-item.c - bar items for typing plugin
+ * SPDX-FileCopyrightText: 2021-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2021-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Bar items for typing plugin */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -124,7 +126,7 @@ typing_bar_item_typing (const void *pointer, void *data,
  */
 
 void
-typing_bar_item_init ()
+typing_bar_item_init (void)
 {
     weechat_bar_item_new (TYPING_BAR_ITEM_NAME,
                           &typing_bar_item_typing, NULL, NULL);

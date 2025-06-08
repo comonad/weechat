@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 = Guide utilisateur WeeChat
 :author: Sébastien Helleu
 :email: flashcode@flashtux.org
@@ -620,7 +624,7 @@ Des variables d'environnement sont utilisées par WeeChat si elles sont définie
 [width="100%",cols="1m,6",options="header"]
 |===
 | Nom                  | Description
-| WEECHAT_HOME         | Le répertoire "maison" de WeeChat (avec les fichiers de configuration, logs, scripts, etc.). Même comportement que <<compile_with_cmake,l'option CMake>> `WEECHAT_HOME`.
+| WEECHAT_HOME         | Le répertoire "maison" de WeeChat (avec les fichiers de configuration, logs, scripts, etc.). Même comportement que <<build,l'option CMake>> `WEECHAT_HOME`.
 | WEECHAT_PASSPHRASE   | La phrase secrète utilisée pour déchiffrer les données sécurisées.
 | WEECHAT_EXTRA_LIBDIR | Un répertoire supplémentaire pour charger les extensions (depuis le répertoire "plugins" sous ce chemin).
 |===
@@ -1075,6 +1079,7 @@ suit et éventuellement une valeur) :
   kbd:[yyyyyy]           | Couleur du texte `xxxxxx` et du fond `yyyyyy` (RGB en hexadécimal).
 | kbd:[Ctrl+c], kbd:[i]  | Texte en italique.
 | kbd:[Ctrl+c], kbd:[o]  | Désactiver la couleur et tous les attributs.
+| kbd:[Ctrl+c], kbd:[s]  | Texte barré (affiché en demi-intensité dans l'interface ncurses car le texte barré n'est pas supporté).
 | kbd:[Ctrl+c], kbd:[v]  | Vidéo inverse (inversion de la couleur d'écriture et du fond).
 | kbd:[Ctrl+c], kbd:[_]  | Texte souligné.
 |===
@@ -1663,6 +1668,8 @@ Ils peuvent être modifiés et de nouveaux peuvent être ajoutés avec la comman
 | kbd:[Ctrl+c], kbd:[d] | Insérer le code pour écrire en couleur (couleur RGB, en hexadécimal). | `+/input insert \x04+`
 | kbd:[Ctrl+c], kbd:[i] | Insérer le code pour mettre le texte en italique. | `+/input insert \x1D+`
 | kbd:[Ctrl+c], kbd:[o] | Insérer le code pour réinitialiser la couleur. | `+/input insert \x0F+`
+// TRANSLATION MISSING
+| kbd:[Ctrl+c], kbd:[s] | Insert code for strikethrough text. | `+/input insert \x1E+`
 | kbd:[Ctrl+c], kbd:[v] | Insérer le code pour écrire en couleur inversée. | `+/input insert \x16+`
 | kbd:[Ctrl+c], kbd:[_] | Insérer le code pour écrire en souligné. | `+/input insert \x1F+`
 |===
@@ -3862,7 +3869,7 @@ WeeChat supporte les https://ircv3.net/irc/[extensions IRCv3 ^↗^^] suivantes�
 * <<irc_ircv3_batch,batch>>
 * <<irc_ircv3_cap_notify,cap-notify>>
 * <<irc_ircv3_chghost,chghost>>
-* <<irc_ircv3_draft/multiline,draft/multiline>>
+* <<irc_ircv3_draft_multiline,draft/multiline>>
 * <<irc_ircv3_echo_message,echo-message>>
 * <<irc_ircv3_extended_join,extended-join>>
 * <<irc_ircv3_invite_notify,invite-notify>>
@@ -3910,7 +3917,7 @@ Spécification : https://ircv3.net/specs/extensions/account-tag[account-tag ^�
 Cette capacité autorise le serveur à envoyer le compte comme étiquette de message
 dans les commandes envoyées au client. +
 WeeChat extrait cette étiquette et la sauve dans le message, mais elle n'est pas
-utilisée ni affichée. Elle peut être utilisée dans la commande <<command_filter,/filter>>
+utilisée ni affichée. Elle peut être utilisée dans la commande <<command_weechat_filter,/filter>>
 pour filtrer les messages correspondants à des comptes spécifiques.
 
 Exemple de message IRC brut reçu :

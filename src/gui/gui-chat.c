@@ -1,7 +1,7 @@
 /*
- * gui-chat.c - chat functions (used by all GUI)
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Chat functions (used by all GUI) */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -86,7 +88,7 @@ char *gui_chat_pipe_color_string[GUI_CHAT_PIPE_NUM_COLORS] =
  */
 
 void
-gui_chat_init ()
+gui_chat_init (void)
 {
     char *default_prefix[GUI_CHAT_NUM_PREFIXES] =
         { GUI_CHAT_PREFIX_ERROR_DEFAULT, GUI_CHAT_PREFIX_NETWORK_DEFAULT,
@@ -114,7 +116,7 @@ gui_chat_init ()
  */
 
 void
-gui_chat_prefix_build ()
+gui_chat_prefix_build (void)
 {
     const char *ptr_prefix;
     char prefix[512], *pos_color;
@@ -525,7 +527,7 @@ gui_chat_get_time_string (time_t date, int date_usec, int highlight)
  */
 
 int
-gui_chat_get_time_length ()
+gui_chat_get_time_length (void)
 {
     struct timeval tv_now;
     char *text_time;
@@ -553,7 +555,7 @@ gui_chat_get_time_length ()
  */
 
 void
-gui_chat_change_time_format ()
+gui_chat_change_time_format (void)
 {
     struct t_gui_buffer *ptr_buffer;
     struct t_gui_line *ptr_line;
@@ -808,7 +810,7 @@ gui_chat_pipe_handle_line (struct t_gui_line *line)
  */
 
 void
-gui_chat_pipe_end ()
+gui_chat_pipe_end (void)
 {
     struct t_gui_buffer *pipe_buffer;
     struct t_hashtable *hashtable;
@@ -1395,7 +1397,8 @@ gui_chat_hsignal_quote_line_cb (const void *pointer, void *data,
                                 struct t_hashtable *hashtable)
 {
     const char *ptr_date, *ptr_date_usec, *line, *prefix, *ptr_prefix, *message;
-    long number;
+    long long number;
+    unsigned long value;
     struct timeval tv;
     struct t_gui_line *ptr_line;
     int is_nick, rc;
@@ -1415,7 +1418,7 @@ gui_chat_hsignal_quote_line_cb (const void *pointer, void *data,
     if (ptr_date)
     {
         error = NULL;
-        number = strtol (ptr_date, &error, 10);
+        number = strtoll (ptr_date, &error, 10);
         if (error && !error[0])
         {
             tv.tv_sec = (time_t)number;
@@ -1425,9 +1428,9 @@ gui_chat_hsignal_quote_line_cb (const void *pointer, void *data,
             if (ptr_date_usec)
             {
                 error = NULL;
-                number = strtol (ptr_date_usec, &error, 10);
+                number = strtoll (ptr_date_usec, &error, 10);
                 if (error && !error[0])
-                    tv.tv_usec = (int)number;
+                    tv.tv_usec = (long)number;
             }
             util_strftimeval (str_time, sizeof (str_time),
                               CONFIG_STRING(config_look_quote_time_format),
@@ -1440,9 +1443,10 @@ gui_chat_hsignal_quote_line_cb (const void *pointer, void *data,
     line = hashtable_get (hashtable, "_chat_line");
     if (line && line[0])
     {
-        rc = sscanf (line, "%p", &ptr_line);
+        rc = sscanf (line, "%lx", &value);
         if ((rc != EOF) && (rc != 0))
         {
+            ptr_line = (struct t_gui_line *)value;
             if (gui_line_search_tag_starting_with (ptr_line, "prefix_nick"))
                 is_nick = 1;
         }
@@ -1492,7 +1496,7 @@ gui_chat_hsignal_quote_line_cb (const void *pointer, void *data,
  */
 
 void
-gui_chat_end ()
+gui_chat_end (void)
 {
     int i;
 

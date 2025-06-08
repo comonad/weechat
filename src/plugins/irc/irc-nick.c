@@ -1,7 +1,7 @@
 /*
- * irc-nick.c - nick management for IRC plugin
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Nick management for IRC plugin */
 
 #include <stdlib.h>
 #include <stddef.h>
@@ -465,7 +467,7 @@ irc_nick_nicklist_set (struct t_irc_channel *channel,
  */
 
 void
-irc_nick_nicklist_set_prefix_color_all ()
+irc_nick_nicklist_set_prefix_color_all (void)
 {
     struct t_irc_server *ptr_server;
     struct t_irc_channel *ptr_channel;
@@ -493,7 +495,7 @@ irc_nick_nicklist_set_prefix_color_all ()
  */
 
 void
-irc_nick_nicklist_set_color_all ()
+irc_nick_nicklist_set_color_all (void)
 {
     struct t_irc_server *ptr_server;
     struct t_irc_channel *ptr_channel;

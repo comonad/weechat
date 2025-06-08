@@ -1,6 +1,8 @@
 /*
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
- * Copyright (C) 2005-2006 Emmanuel Bouthenot <kolter@openics.org>
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2005-2006 Emmanuel Bouthenot <kolter@openics.org>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -358,6 +360,7 @@ extern struct t_config_option *config_completion_nick_case_sensitive;
 extern struct t_config_option *config_completion_nick_completer;
 extern struct t_config_option *config_completion_nick_first_only;
 extern struct t_config_option *config_completion_nick_ignore_chars;
+extern struct t_config_option *config_completion_nick_ignore_words;
 extern struct t_config_option *config_completion_partial_completion_alert;
 extern struct t_config_option *config_completion_partial_completion_command;
 extern struct t_config_option *config_completion_partial_completion_command_arg;
@@ -410,24 +413,25 @@ extern struct t_hashtable *config_hashtable_nick_color_force;
 extern char **config_eval_syntax_colors;
 extern int config_num_eval_syntax_colors;
 extern char *config_buffer_time_same_evaluated;
+extern struct t_hashtable *config_hashtable_completion_nick_ignore_words;
 extern struct t_hashtable *config_hashtable_completion_partial_templates;
 extern char **config_hotlist_sort_fields;
 extern int config_num_hotlist_sort_fields;
 
-extern void config_set_nick_colors ();
+extern void config_set_nick_colors (void);
 extern struct t_config_option *config_weechat_debug_get (const char *plugin_name);
 extern int config_weechat_debug_set (const char *plugin_name,
                                      const char *value);
-extern void config_weechat_debug_set_all ();
+extern void config_weechat_debug_set_all (void);
 extern int config_weechat_buffer_set (struct t_gui_buffer *buffer,
                                       const char *property, const char *value);
 extern int config_weechat_notify_set (struct t_gui_buffer *buffer,
                                       const char *notify);
 extern void config_get_item_time (char *text_time, int max_length);
 extern int config_weechat_get_key_context (struct t_config_section *section);
-extern int config_weechat_init ();
-extern int config_weechat_read ();
-extern int config_weechat_write ();
-extern void config_weechat_free ();
+extern int config_weechat_init (void);
+extern int config_weechat_read (void);
+extern int config_weechat_write (void);
+extern void config_weechat_free (void);
 
 #endif /* WEECHAT_CONFIG_H */

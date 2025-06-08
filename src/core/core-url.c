@@ -1,7 +1,7 @@
 /*
- * core-url.c - URL transfer
+ * SPDX-FileCopyrightText: 2012-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2012-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* URL transfer */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -1293,7 +1295,7 @@ weeurl_option_add_to_infolist (struct t_infolist *infolist,
  */
 
 void
-weeurl_init ()
+weeurl_init (void)
 {
     curl_global_init (CURL_GLOBAL_ALL);
 }
@@ -1303,7 +1305,7 @@ weeurl_init ()
  */
 
 void
-weeurl_end ()
+weeurl_end (void)
 {
     curl_global_cleanup ();
 }

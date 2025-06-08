@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 = WeeChat plugin API reference
 :author: Sébastien Helleu
 :email: flashcode@flashtux.org
@@ -2161,7 +2165,7 @@ Arguments:
 Return value:
 
 * array of strings, NULL if problem (must be freed by calling
-  <<_free_split_command,free_split_command>> after use)
+  <<_string_free_split_command,string_free_split_command>> after use)
 
 C example:
 
@@ -4620,6 +4624,43 @@ if (weechat_file_compress ("/tmp/test.txt", "/tmp/test.txt.zst", "zstd", 50))
 [NOTE]
 This function is not available in scripting API.
 
+==== file_compare
+
+_WeeChat ≥ 4.7.0._
+
+Compare the content of two files.
+
+Prototype:
+
+[source,c]
+----
+int weechat_file_compare (const char *filename1, const char *filename2);
+----
+
+Arguments:
+
+* _filename1_: first file to compare
+* _filename2_: second file to compare
+
+Return value:
+
+* 0: both files have same content
+* 1: content is different
+* 2: error (file not found or read error)
+
+C example:
+
+[source,c]
+----
+if (weechat_file_compare ("/tmp/test.txt", "/tmp/test2.txt") == 0)
+{
+    /* same content */
+}
+----
+
+[NOTE]
+This function is not available in scripting API.
+
 [[util]]
 === Util
 
@@ -4762,7 +4803,7 @@ This function is not available in scripting API.
 
 ==== util_strftimeval
 
-_WeeChat ≥ 4.2.0, updated in 4.3.0._
+_WeeChat ≥ 4.2.0, updated in 4.3.0, 4.7.0._
 
 Format date and time like function `strftime` in C library, using `struct timeval`
 as input, and supporting extra specifiers.
@@ -4779,6 +4820,8 @@ Arguments:
 * _string_: buffer where the formatted string is stored
 * _max_: string size
 * _format_: format, the same as _strftime_ function, with these extra specifiers:
+** `%@`: return the date expressed in Coordinated Universal Time (UTC)
+   instead of date relative to the user's specified timezone _(WeeChat ≥ 4.7.0)_
 ** `%.N` where `N` is between 1 and 6: zero-padded microseconds on N digits
    (for example `%.3` for milliseconds)
 ** `%f`: alias of `%.6`
@@ -4795,8 +4838,8 @@ C example:
 char time[256];
 struct timeval tv;
 gettimeofday (&tv, NULL);
-weechat_util_strftimeval (time, sizeof (time), "%FT%T.%f", &tv);
-/* result: 2023-12-26T18:10:04.460509 */
+weechat_util_strftimeval (time, sizeof (time), "%@%FT%T.%fZ", &tv);
+/* result: 2023-12-26T18:10:04.460509Z */
 ----
 
 [NOTE]
@@ -4838,7 +4881,7 @@ This function is not available in scripting API.
 
 ==== util_version_number
 
-_WeeChat ≥ 0.3.9._
+_WeeChat ≥ 0.3.9, updated in 4.7.0._
 
 Convert a string with WeeChat version to a number.
 
@@ -4846,7 +4889,7 @@ Prototype:
 
 [source,c]
 ----
-int weechat_util_version_number (const char *version);
+unsigned long weechat_util_version_number (const char *version);
 ----
 
 Arguments:
@@ -10981,6 +11024,11 @@ _WeeChat ≥ 4.1.0._
 
 URL transfer.
 
+This function is similar to <<_hook_process,hook_process>> and
+<<_hook_process_hashtable,hook_process_hashtable>> with command "url:..."
+but it uses a thread instead of a new process, making it more lightweight
+and thus recommended for this usage.
+
 Prototype:
 
 [source,c]
@@ -15523,8 +15571,8 @@ void weechat_window_set_title (const char *title);
 
 Arguments:
 
-* _title_: new title for terminal (NULL to reset title); string is evaluated,
-  so variables like `${info:version}` can be used
+* _title_: new title for terminal; string is evaluated, so variables like
+  `${info:version}` can be used
   (see <<_string_eval_expression,string_eval_expression>>)
 
 C example:

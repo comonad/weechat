@@ -1,6 +1,8 @@
 #
-# Copyright (C) 2006-2007 Emmanuel Bouthenot <kolter@openics.org>
-# Copyright (C) 2006-2025 Sébastien Helleu <flashcode@flashtux.org>
+# SPDX-FileCopyrightText: 2006-2007 Emmanuel Bouthenot <kolter@openics.org>
+# SPDX-FileCopyrightText: 2006-2025 Sébastien Helleu <flashcode@flashtux.org>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
 #
 # This file is part of WeeChat, the extensible chat client.
 #
@@ -25,6 +27,7 @@ add_library(lua MODULE
 set_target_properties(lua PROPERTIES PREFIX "")
 
 if(LUA_FOUND)
+  add_definitions(${LUA_CFLAGS})
   include_directories(${LUA_INCLUDE_DIRS})
   target_link_libraries(lua ${LUA_LDFLAGS} weechat_plugins_scripts coverage_config)
 endif()

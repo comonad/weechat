@@ -1,7 +1,7 @@
 /*
- * gui-curses-window.c - window display functions for Curses GUI
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Window display functions for Curses GUI */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -78,7 +80,7 @@ int gui_window_saved_style_index = 0;  /* index in list of savec styles     */
  */
 
 int
-gui_window_get_width ()
+gui_window_get_width (void)
 {
     return gui_term_cols;
 }
@@ -88,7 +90,7 @@ gui_window_get_width ()
  */
 
 int
-gui_window_get_height ()
+gui_window_get_height (void)
 {
     return gui_term_lines;
 }
@@ -98,7 +100,7 @@ gui_window_get_height ()
  */
 
 void
-gui_window_read_terminal_size ()
+gui_window_read_terminal_size (void)
 {
     struct winsize size;
     int new_width, new_height;
@@ -572,7 +574,7 @@ gui_window_set_custom_color_pair (WINDOW *window, int pair)
  */
 
 void
-gui_window_toggle_emphasis ()
+gui_window_toggle_emphasis (void)
 {
     gui_window_current_emphasis ^= 1;
 }
@@ -1808,7 +1810,7 @@ gui_window_auto_resize (struct t_gui_window_tree *tree,
  */
 
 void
-gui_window_refresh_windows ()
+gui_window_refresh_windows (void)
 {
     struct t_gui_window *ptr_win, *old_current_window;
     struct t_gui_bar_window *ptr_bar_win;
@@ -2479,13 +2481,11 @@ gui_window_refresh_screen (int full_refresh)
         refresh ();
         gui_window_read_terminal_size ();
         refresh ();
-        gui_window_set_title (
-            (CONFIG_STRING(config_look_window_title)
-            && CONFIG_STRING(config_look_window_title)[0]) ?
-            CONFIG_STRING(config_look_window_title) : NULL);
     }
 
     gui_window_refresh_windows ();
+
+    gui_window_set_title (CONFIG_STRING(config_look_window_title));
 }
 
 /*
@@ -2573,13 +2573,15 @@ gui_window_set_title (const char *title)
 {
     char *new_title, *envterm, *envshell, *shell, *shellname;
 
-    envterm = getenv ("TERM");
-    if (!envterm)
+    if (!title || !title[0])
         return;
 
-    new_title = (title && title[0]) ?
-        eval_expression (title, NULL, NULL, NULL) : NULL;
+    new_title = eval_expression (title, NULL, NULL, NULL);
     if (!new_title)
+        return;
+
+    envterm = getenv ("TERM");
+    if (!envterm)
         return;
 
     if (strcmp (envterm, "sun-cmd") == 0)
@@ -2685,7 +2687,7 @@ gui_window_set_bracketed_paste_mode (int enable)
  */
 
 void
-gui_window_move_cursor ()
+gui_window_move_cursor (void)
 {
     if (gui_cursor_mode)
     {
@@ -2699,7 +2701,7 @@ gui_window_move_cursor ()
  */
 
 void
-gui_window_term_display_infos ()
+gui_window_term_display_infos (void)
 {
     gui_chat_printf (NULL, "");
     gui_chat_printf (NULL, _("Terminal infos:"));

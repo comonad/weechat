@@ -1,7 +1,7 @@
 /*
- * relay-client.c - client functions for relay plugin
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Client functions for relay plugin */
 
 #include <stdlib.h>
 #include <unistd.h>
@@ -1303,7 +1305,7 @@ relay_client_send (struct t_relay_client *client,
  */
 
 void
-relay_client_timer ()
+relay_client_timer (void)
 {
     struct t_relay_client *ptr_client, *ptr_next_client;
     int purge_delay, auth_timeout;
@@ -1947,7 +1949,7 @@ relay_client_free (struct t_relay_client *client)
  */
 
 void
-relay_client_free_all ()
+relay_client_free_all (void)
 {
     while (relay_clients)
     {
@@ -1973,7 +1975,7 @@ relay_client_disconnect (struct t_relay_client *client)
  */
 
 void
-relay_client_disconnect_all ()
+relay_client_disconnect_all (void)
 {
     struct t_relay_client *ptr_client;
 
@@ -2171,7 +2173,7 @@ relay_client_add_to_infolist (struct t_infolist *infolist,
  */
 
 void
-relay_client_print_log ()
+relay_client_print_log (void)
 {
     struct t_relay_client *ptr_client;
 

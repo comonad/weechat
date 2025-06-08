@@ -1,7 +1,7 @@
 /*
- * script-completion.c - completions for script command
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Completions for script command */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -287,7 +289,7 @@ script_completion_tags_cb (const void *pointer, void *data,
  */
 
 void
-script_completion_init ()
+script_completion_init (void)
 {
     weechat_hook_completion ("script_languages",
                              N_("list of script languages"),

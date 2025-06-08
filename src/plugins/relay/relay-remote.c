@@ -1,7 +1,7 @@
 /*
- * relay-remote.c - remote relay server functions for relay plugin
+ * SPDX-FileCopyrightText: 2024-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2024-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Remote relay server functions for relay plugin */
 
 #include <stdlib.h>
 #include <unistd.h>
@@ -708,7 +710,7 @@ relay_remote_auto_connect_timer_cb (const void *pointer, void *data,
  */
 
 void
-relay_remote_auto_connect ()
+relay_remote_auto_connect (void)
 {
     weechat_hook_timer (1, 0, 1,
                         &relay_remote_auto_connect_timer_cb, NULL, NULL);
@@ -920,7 +922,7 @@ relay_remote_reconnect (struct t_relay_remote *remote)
  */
 
 void
-relay_remote_timer ()
+relay_remote_timer (void)
 {
     struct t_relay_remote *ptr_remote, *ptr_next_remote;
     time_t current_time;
@@ -949,7 +951,7 @@ relay_remote_timer ()
  */
 
 void
-relay_remote_disconnect_all ()
+relay_remote_disconnect_all (void)
 {
     struct t_relay_remote *ptr_remote;
 
@@ -1021,7 +1023,7 @@ relay_remote_free (struct t_relay_remote *remote)
  */
 
 void
-relay_remote_free_all ()
+relay_remote_free_all (void)
 {
     while (relay_remotes)
     {
@@ -1135,7 +1137,7 @@ relay_remote_add_to_infolist (struct t_infolist *infolist,
  */
 
 void
-relay_remote_print_log ()
+relay_remote_print_log (void)
 {
     struct t_relay_remote *ptr_remote;
 

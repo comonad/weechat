@@ -1,5 +1,7 @@
 /*
- * Copyright (C) 2014-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2014-2025 Sébastien Helleu <flashcode@flashtux.org>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -83,11 +85,11 @@ extern int exec_cmds_count;
 
 extern int exec_search_color (const char *color);
 extern struct t_exec_cmd *exec_search_by_id (const char *id);
-extern struct t_exec_cmd *exec_add ();
+extern struct t_exec_cmd *exec_add (void);
 extern int exec_process_cb (const void *pointer, void *data,
                             const char *command, int return_code,
                             const char *out, const char *err);
 extern void exec_free (struct t_exec_cmd *exec_cmd);
-extern void exec_free_all ();
+extern void exec_free_all (void);
 
 #endif /* WEECHAT_PLUGIN_EXEC_H */

@@ -1,17 +1,91 @@
+<!--
+SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+
 # WeeChat ChangeLog
 
-## Version 4.6.0 (under dev)
+## Version 4.7.0 (under dev)
+
+### Changed
+
+- **breaking:** core: fix buffer overflow in function utf8_next_char and return NULL for empty string
+- **breaking:** core: fix integer overflow and return "unsigned long" in function util_version_number
+- core: write configuration files on disk only if there are changes ([#2250](https://github.com/weechat/weechat/issues/2250))
+- core: add script name in output of `/debug hooks <plugin>`
+
+### Added
+
+- core: add support of specifier `%@` for UTC time in function util_strftimeval
+- api: add function file_compare
+- irc: add support of strikethrough text in IRC messages ([#2248](https://github.com/weechat/weechat/issues/2248))
+- buflist: add variables `${number_zero}` and `${number_zero2}` (zero-padded buffer number)
+- tests: add fuzz testing ([#1462](https://github.com/weechat/weechat/issues/1462))
+
+### Fixed
+
+- core: fix write of weechat.log to stdout with `weechat-headless --stdout` ([#2247](https://github.com/weechat/weechat/issues/2247))
+- core: add refresh of window title on buffer switch, when option weechat.look.window_title is set
+- core: consider all keys are safe in cursor context ([#2244](https://github.com/weechat/weechat/issues/2244))
+- core: fix integer overflow with decimal numbers in calculation of expression
+- core: fix integer overflow in base32 encoding/decoding
+- core: fix buffer overflow in function util_parse_time
+- core: fix buffer overflow in function eval_syntax_highlight_colorize
+- core: fix buffer overflow in function eval_string_base_encode
+- core: fix memory leak in function util_parse_delay
+- irc: display nick changes and quit messages when option irc.look.ignore_tag_messages is enabled ([#2241](https://github.com/weechat/weechat/issues/2241))
+- perl: fix build when multiplicity is not available ([#2243](https://github.com/weechat/weechat/issues/2243))
+- relay/weechat: fix empty buffers in client when WeeChat is running on Solaris/illumos
+- build: fix build on Solaris/illumos (issue #2251)
+
+## Version 4.6.3 (2025-05-11)
+
+### Fixed
+
+- core: fix integer overflow with decimal numbers in calculation of expression
+- core: fix integer overflow in base32 encoding/decoding
+- core: fix integer overflow in function util_version_number
+- core: fix buffer overflow in function util_parse_time
+- core: fix buffer overflow in function eval_syntax_highlight_colorize
+- core: fix buffer overflow in function eval_string_base_encode
+- core: fix buffer overflow in function eval_string_range_chars
+- core: fix memory leak in function util_parse_delay
+
+## Version 4.6.2 (2025-04-18)
+
+### Fixed
+
+- core: fix write of weechat.log to stdout with `weechat-headless --stdout` ([#2247](https://github.com/weechat/weechat/issues/2247))
+- core: add refresh of window title on buffer switch, when option weechat.look.window_title is set
+
+## Version 4.6.1 (2025-04-09)
+
+### Fixed
+
+- core: consider all keys are safe in cursor context ([#2244](https://github.com/weechat/weechat/issues/2244))
+- irc: display nick changes and quit messages when option irc.look.ignore_tag_messages is enabled ([#2241](https://github.com/weechat/weechat/issues/2241))
+- perl: fix build when multiplicity is not available ([#2243](https://github.com/weechat/weechat/issues/2243))
+
+## Version 4.6.0 (2025-03-23)
+
+_If you are upgrading: please see [UPGRADING.md](UPGRADING.md)._
 
 ### Changed
 
 - core: add option `-v` to display upgrades in command `/version`
 - api: add property `keep_spaces_right` in function hook_set to keep trailing spaces in command arguments
+- core, irc, alias, xfer: keep spaces at the end of some commands, where trailing spaces are important
 - irc: add option `-connected` in command `/server list|listfull`
+- buflist: apply option buflist.look.nick_prefix_empty also on private and list buffers
+- xfer: compute speed and ETA with microsecond precision ([#665](https://github.com/weechat/weechat/issues/665))
 
 ### Added
 
 - core: add command `/pipe`
 - core: add option `whitespace` in command `/debug`, add options weechat.look.whitespace_char and weechat.look.tab_whitespace_char ([#947](https://github.com/weechat/weechat/issues/947))
+- core: add option weechat.completion.nick_ignore_words ([#1143](https://github.com/weechat/weechat/issues/1143))
+- spell: add CMake options ASPELL_DICT_DIR and ENCHANT_MYSPELL_DICT_DIR to override dictionaries locations ([#1174](https://github.com/weechat/weechat/issues/1174))
 - api: add function completion_set
 - relay/api: add resource `POST /api/completion` ([#2207](https://github.com/weechat/weechat/issues/2207))
 - relay/api: add default key `Alt`+`Ctrl`+`l` (L) to toggle between remote and local commands on remote buffers, add option `togglecmd` in command `/remote`, add options relay.api.remote_input_cmd_local and relay.api.remote_input_cmd_remote ([#2148](https://github.com/weechat/weechat/issues/2148))
@@ -19,6 +93,7 @@
 ### Fixed
 
 - relay: fix crash after `/upgrade` when relay clients are connected
+- core: save configuration files as UTF-8 when the locale is wrong
 - api: fix creation of empty buffer in function infolist_new_var_buffer
 - core: fix build with gcc 15 ([#2229](https://github.com/weechat/weechat/issues/2229), [#2230](https://github.com/weechat/weechat/issues/2230))
 - core: fix detection of dl library ([#2218](https://github.com/weechat/weechat/issues/2218))

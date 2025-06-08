@@ -1,5 +1,7 @@
 /*
- * Copyright (C) 2012-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2012-2025 Sébastien Helleu <flashcode@flashtux.org>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -62,7 +64,7 @@ extern int weeurl_download (const char *url, struct t_hashtable *options,
                             struct t_hashtable *output);
 extern int weeurl_option_add_to_infolist (struct t_infolist *infolist,
                                           struct t_url_option *option);
-extern void weeurl_init ();
-extern void weeurl_end ();
+extern void weeurl_init (void);
+extern void weeurl_end (void);
 
 #endif /* WEECHAT_URL_H */

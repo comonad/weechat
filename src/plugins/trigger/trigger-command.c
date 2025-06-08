@@ -1,7 +1,7 @@
 /*
- * trigger-command.c - trigger command
+ * SPDX-FileCopyrightText: 2014-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2014-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -19,6 +19,8 @@
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* Trigger command */
+
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdarg.h>
@@ -35,7 +37,7 @@
  */
 
 void
-trigger_command_display_status ()
+trigger_command_display_status (void)
 {
     weechat_printf_date_tags (NULL, 0, "no_trigger",
                               (trigger_enabled) ?
@@ -1252,7 +1254,7 @@ end:
  */
 
 void
-trigger_command_init ()
+trigger_command_init (void)
 {
     weechat_hook_command (
         "trigger",

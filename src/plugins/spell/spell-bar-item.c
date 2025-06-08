@@ -1,8 +1,8 @@
 /*
- * spell-bar-item.c - bar items for spell checker plugin
+ * SPDX-FileCopyrightText: 2012 Nils Görs <weechatter@arcor.de>
+ * SPDX-FileCopyrightText: 2012-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2012 Nils Görs <weechatter@arcor.de>
- * Copyright (C) 2012-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -19,6 +19,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Bar items for spell checker plugin */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -174,7 +176,7 @@ end:
  */
 
 void
-spell_bar_item_init ()
+spell_bar_item_init (void)
 {
     weechat_bar_item_new ("spell_dict",
                           &spell_bar_item_dict, NULL, NULL);

@@ -1,7 +1,7 @@
 /*
- * exec-config.c - exec configuration options (file exec.conf)
+ * SPDX-FileCopyrightText: 2014-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2014-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Exec configuration options (file exec.conf) */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -99,7 +101,7 @@ exec_config_reload_cb (const void *pointer, void *data,
  */
 
 int
-exec_config_init ()
+exec_config_init (void)
 {
     exec_config_file = weechat_config_new (EXEC_CONFIG_PRIO_NAME,
                                            &exec_config_reload_cb, NULL, NULL);
@@ -181,7 +183,7 @@ exec_config_init ()
  */
 
 int
-exec_config_read ()
+exec_config_read (void)
 {
     return weechat_config_read (exec_config_file);
 }
@@ -191,7 +193,7 @@ exec_config_read ()
  */
 
 int
-exec_config_write ()
+exec_config_write (void)
 {
     return weechat_config_write (exec_config_file);
 }
@@ -201,7 +203,7 @@ exec_config_write ()
  */
 
 void
-exec_config_free ()
+exec_config_free (void)
 {
     weechat_config_free (exec_config_file);
     exec_config_file = NULL;

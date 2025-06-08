@@ -1,7 +1,9 @@
 #
-# Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
-# Copyright (C) 2007-2008 Julien Louis <ptitlouis@sysif.net>
-# Copyright (C) 2009 Emmanuel Bouthenot <kolter@openics.org>
+# SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+# SPDX-FileCopyrightText: 2007-2008 Julien Louis <ptitlouis@sysif.net>
+# SPDX-FileCopyrightText: 2009 Emmanuel Bouthenot <kolter@openics.org>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
 #
 # This file is part of WeeChat, the extensible chat client.
 #
@@ -49,11 +51,6 @@ list(APPEND EXTRA_LIBS ${ZLIB_LIBRARY})
 
 if(ENABLE_ZSTD)
   list(APPEND EXTRA_LIBS ${LIBZSTD_LDFLAGS})
-endif()
-
-if(${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
-  # link with resolv lib on macOS
-  list(APPEND EXTRA_LIBS "resolv")
 endif()
 
 if(ENABLE_NCURSES)

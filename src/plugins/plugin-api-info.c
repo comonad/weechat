@@ -1,7 +1,7 @@
 /*
- * plugin-api-info.c - extra info functions for plugin API
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Extra info functions for plugin API */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -100,7 +102,7 @@ plugin_api_info_version_number_cb (const void *pointer, void *data,
     (void) arguments;
 
     snprintf (
-        version_number, sizeof (version_number), "%d",
+        version_number, sizeof (version_number), "%lu",
         util_version_number (
             (arguments && arguments[0]) ? arguments : version_get_version ()));
     return strdup (version_number);
@@ -2125,7 +2127,7 @@ plugin_api_infolist_window_cb (const void *pointer, void *data,
  */
 
 void
-plugin_api_info_init ()
+plugin_api_info_init (void)
 {
     /* WeeChat core info hooks */
     hook_info (NULL, "version",

@@ -1,7 +1,7 @@
 /*
- * xfer-upgrade.c - save/restore xfer plugin data when upgrading WeeChat
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Save/restore xfer plugin data when upgrading WeeChat */
 
 #include <stdlib.h>
 #include <string.h>
@@ -54,7 +56,7 @@ xfer_upgrade_save_xfers (struct t_upgrade_file *upgrade_file)
  */
 
 int
-xfer_upgrade_save ()
+xfer_upgrade_save (void)
 {
     int rc;
     struct t_upgrade_file *upgrade_file;
@@ -77,7 +79,7 @@ xfer_upgrade_save ()
  */
 
 void
-xfer_upgrade_set_buffer_callbacks ()
+xfer_upgrade_set_buffer_callbacks (void)
 {
     struct t_infolist *infolist;
     struct t_gui_buffer *ptr_buffer;
@@ -144,7 +146,7 @@ xfer_upgrade_read_cb (const void *pointer, void *data,
  */
 
 int
-xfer_upgrade_load ()
+xfer_upgrade_load (void)
 {
     int rc;
     struct t_upgrade_file *upgrade_file;

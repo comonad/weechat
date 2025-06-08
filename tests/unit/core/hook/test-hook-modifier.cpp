@@ -1,7 +1,7 @@
 /*
- * test-hook-modifier.cpp - test hook modifier functions
+ * SPDX-FileCopyrightText: 2018-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2018-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -19,9 +19,11 @@
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* Test hook modifier functions */
+
 #include "CppUTest/TestHarness.h"
 
-#include "tests/tests.h"
+#include "tests.h"
 
 extern "C"
 {
@@ -61,6 +63,7 @@ test_modifier_cb (const void *pointer, void *data,
     char **items, *new_string;
     const char *ptr_plugin, *ptr_tags, *ptr_msg;
     int num_items, length, rc;
+    unsigned long value;
     struct t_gui_buffer *ptr_buffer;
 
     /* make C++ compiler happy */
@@ -81,9 +84,11 @@ test_modifier_cb (const void *pointer, void *data,
 
     ptr_tags = (num_items >= 2) ? items[1] : NULL;
 
-    rc = sscanf (items[0], "%p", &ptr_buffer);
+    rc = sscanf (items[0], "%lx", &value);
     if ((rc == EOF) || (rc == 0))
         goto error;
+
+    ptr_buffer = (struct t_gui_buffer *)value;
 
     ptr_plugin = gui_buffer_get_plugin_name (ptr_buffer);
     if (!ptr_plugin)

@@ -1,7 +1,7 @@
 /*
- * weechat-guile.c - guile (scheme) plugin for WeeChat
+ * SPDX-FileCopyrightText: 2011-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2011-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Guile (scheme) plugin for WeeChat */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -116,7 +118,7 @@ char *guile_action_autoload_list = NULL;
  */
 
 void
-weechat_guile_output_flush ()
+weechat_guile_output_flush (void)
 {
     const char *ptr_command;
     char *temp_buffer, *command;
@@ -684,7 +686,7 @@ weechat_guile_unload_name (const char *name)
  */
 
 void
-weechat_guile_unload_all ()
+weechat_guile_unload_all (void)
 {
     while (guile_scripts)
     {

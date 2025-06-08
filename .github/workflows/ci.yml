@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2020-2025 Sébastien Helleu <flashcode@flashtux.org>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 name: CI
 
 on:
@@ -92,7 +96,7 @@ env:
     ruby
     rubygem-asciidoctor
     sudo
-    tcl87
+    tcl86
     zstd
 
 jobs:
@@ -104,13 +108,38 @@ jobs:
         os:
           - ubuntu-24.04
         config:
-          - { name: "gcc", cc: "gcc", cxx: "g++", buildargs: "" }
-          - { name: "gcc_ninja", cc: "gcc", cxx: "g++", buildargs: "-G Ninja" }
-          - { name: "gcc_no_nls", cc: "gcc", cxx: "g++", buildargs: "-DENABLE_NLS=OFF -DENABLE_DOC=OFF" }
-          - { name: "gcc_no_zstd", cc: "gcc", cxx: "g++", buildargs: "-DENABLE_ZSTD=OFF -DENABLE_DOC=OFF" }
-          - { name: "gcc_no_cjson", cc: "gcc", cxx: "g++", buildargs: "-DENABLE_CJSON=OFF -DENABLE_DOC=OFF" }
-          - { name: "gcc_coverage", cc: "gcc", cxx: "g++", buildargs: "-DENABLE_CODE_COVERAGE=ON" }
-          - { name: "clang", cc: "clang", cxx: "clang++", buildargs: "" }
+          - name: "gcc"
+            cc: "gcc"
+            cxx: "g++"
+            buildargs: "-DENABLE_MAN=ON -DENABLE_DOC=ON -DENABLE_TESTS=ON"
+          - name: "gcc_ninja"
+            cc: "gcc"
+            cxx: "g++"
+            buildargs: "-G Ninja -DENABLE_MAN=ON -DENABLE_DOC=ON -DENABLE_TESTS=ON"
+          - name: "gcc_no_nls"
+            cc: "gcc"
+            cxx: "g++"
+            buildargs: "-DENABLE_MAN=ON -DENABLE_TESTS=ON -DENABLE_NLS=OFF"
+          - name: "gcc_no_zstd"
+            cc: "gcc"
+            cxx: "g++"
+            buildargs: "-DENABLE_TESTS=ON -DENABLE_ZSTD=OFF"
+          - name: "gcc_no_cjson"
+            cc: "gcc"
+            cxx: "g++"
+            buildargs: "-DENABLE_TESTS=ON -DENABLE_CJSON=OFF"
+          - name: "gcc_no_perl_multiplicity"
+            cc: "gcc"
+            cxx: "g++"
+            buildargs: "-DENABLE_TESTS=ON -DCMAKE_C_FLAGS=\"-DNO_PERL_MULTIPLICITY=1\""
+          - name: "gcc_coverage"
+            cc: "gcc"
+            cxx: "g++"
+            buildargs: "-DENABLE_MAN=ON -DENABLE_DOC=ON -DENABLE_TESTS=ON -DENABLE_CODE_COVERAGE=ON"
+          - name: "clang"
+            cc: "clang"
+            cxx: "clang++"
+            buildargs: "-DENABLE_CODE_COVERAGE=ON -DENABLE_FUZZ=ON"
 
     name: "${{ matrix.os }} (${{ matrix.config.name }})"
     runs-on: ${{ matrix.os }}
@@ -125,7 +154,7 @@ jobs:
         sudo apt-get --yes --no-install-recommends install ${{ env.WEECHAT_DEPS_UBUNTU }}
         # uninstall php imagick as is causes a crash when loading php plugin (see #2009)
         sudo apt-get --yes purge php8.3-imagick
-        pipx install msgcheck
+        pipx install msgcheck schemathesis
 
     - name: Check gettext files
       run: msgcheck po/*.po
@@ -143,8 +172,7 @@ jobs:
       env:
         CC: ${{ matrix.config.cc }}
         CXX: ${{ matrix.config.cxx }}
-        BUILDARGS: ${{ matrix.config.buildargs }}
-      run: ./tools/build_test.sh
+      run: ./tools/build_test.sh ${{ matrix.config.buildargs }}
 
     - name: Run WeeChat
       env:
@@ -163,7 +191,6 @@ jobs:
       env:
         RELAY_PASSWORD: test
       run: |
-        pipx install schemathesis
         weechat-headless \
           --dir /tmp/weechat-test-api \
           --run-command '/set relay.network.password "${{ env.RELAY_PASSWORD }}"' \
@@ -271,8 +298,14 @@ jobs:
         os:
           - ubuntu-24.04
         config:
-          - { name: "gcc", cc: "gcc", cxx: "g++", buildargs: "" }
-          - { name: "clang", cc: "clang", cxx: "clang++", buildargs: "" }
+          - name: "gcc"
+            cc: "gcc"
+            cxx: "g++"
+            buildargs: "-DENABLE_MAN=ON -DENABLE_DOC=ON -DENABLE_TESTS=ON"
+          - name: "clang"
+            cc: "clang"
+            cxx: "clang++"
+            buildargs: "-DENABLE_MAN=ON -DENABLE_DOC=ON -DENABLE_TESTS=ON -DENABLE_CODE_COVERAGE=ON -DENABLE_FUZZ=ON"
 
     name: "rockylinux-9 (${{ matrix.config.name }})"
     runs-on: ${{ matrix.os }}
@@ -293,8 +326,7 @@ jobs:
       env:
         CC: ${{ matrix.config.cc }}
         CXX: ${{ matrix.config.cxx }}
-        BUILDARGS: ${{ matrix.config.buildargs }}
-      run: ./tools/build_test.sh
+      run: ./tools/build_test.sh ${{ matrix.config.buildargs }}
 
     - name: Run WeeChat
       env:
@@ -315,8 +347,14 @@ jobs:
         os:
           - ubuntu-24.04
         config:
-          # - { name: "gcc", cc: "gcc", cxx: "g++", buildargs: "" }
-          - { name: "clang", cc: "clang", cxx: "clang++", buildargs: "" }
+          # - name: "gcc"
+          # cc: "gcc"
+          # cxx: "g++"
+          # buildargs: "-DENABLE_MAN=ON -DENABLE_DOC=ON -DENABLE_TESTS=ON"
+          - name: "clang"
+            cc: "clang"
+            cxx: "clang++"
+            buildargs: "-DENABLE_MAN=ON -DENABLE_DOC=ON -DENABLE_TESTS=ON -DENABLE_CODE_COVERAGE=ON -DENABLE_FUZZ=ON"
 
     name: "freebsd-14 (${{ matrix.config.name }})"
     runs-on: ${{ matrix.os }}
@@ -330,14 +368,13 @@ jobs:
       env:
         CC: ${{ matrix.config.cc }}
         CXX: ${{ matrix.config.cxx }}
-        BUILDARGS: ${{ matrix.config.buildargs }}
         TERM: xterm-256color
       with:
-        envs: "CC CXX BUILDARGS TERM"
+        envs: "CC CXX TERM"
         usesh: true
         prepare: pkg install -y ${{ env.WEECHAT_DEPS_FREEBSD }}
         run: |
-          ./tools/build_test.sh
+          ./tools/build_test.sh ${{ matrix.config.buildargs }}
           weechat --help
           weechat-curses --help
           weechat --version
@@ -353,8 +390,14 @@ jobs:
         os:
           - macos-14
         config:
-          - { name: "gcc", cc: "gcc", cxx: "g++" }
-          - { name: "clang", cc: "clang", cxx: "clang++" }
+          - name: "gcc"
+            cc: "gcc"
+            cxx: "g++"
+            buildargs: "-DENABLE_MAN=ON -DENABLE_DOC=ON -DENABLE_DOC_INCOMPLETE=ON -DENABLE_PHP=OFF -DENABLE_TESTS=OFF"
+          - name: "clang"
+            cc: "clang"
+            cxx: "clang++"
+            buildargs: "-DENABLE_MAN=ON -DENABLE_DOC=ON -DENABLE_DOC_INCOMPLETE=ON -DENABLE_PHP=OFF -DENABLE_TESTS=OFF"
 
     name: "${{ matrix.os }} (${{ matrix.config.name }})"
     runs-on: ${{ matrix.os }}
@@ -389,11 +432,9 @@ jobs:
       env:
         CC: ${{ matrix.config.cc }}
         CXX: ${{ matrix.config.cxx }}
-      run: |
-        mkdir build-tmp && cd build-tmp
-        cmake .. -DENABLE_MAN=ON -DENABLE_DOC=ON -DENABLE_DOC_INCOMPLETE=ON -DENABLE_PHP=OFF
-        make VERBOSE=1 -j2
-        sudo make install
+        RUN_TESTS: "0"
+        JOBS: "2"
+      run: ./tools/build_test.sh ${{ matrix.config.buildargs }}
 
     - name: Run WeeChat
       env:

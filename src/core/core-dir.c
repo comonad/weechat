@@ -1,7 +1,7 @@
 /*
- * core-dir.c - directory/file functions
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Directory/file functions */
 
 /* for P_tmpdir in stdio.h */
 #ifndef __USE_XOPEN
@@ -64,7 +66,7 @@
  */
 
 char *
-dir_get_temp_dir ()
+dir_get_temp_dir (void)
 {
     char *tmpdir;
     struct stat buf;
@@ -380,7 +382,7 @@ end:
  */
 
 int
-dir_create_home_temp_dir ()
+dir_create_home_temp_dir (void)
 {
     char *temp_dir, *temp_home_template, *ptr_weechat_home;
     int rc, add_separator;
@@ -599,7 +601,7 @@ error:
  */
 
 int
-dir_find_home_dirs ()
+dir_find_home_dirs (void)
 {
     char *ptr_home, *ptr_weechat_home, *config_weechat_home;
     char *config_dir, *data_dir, *state_dir, *cache_dir, *runtime_dir;
@@ -738,7 +740,7 @@ dir_create_home_dir (char *path)
  */
 
 void
-dir_create_home_dirs ()
+dir_create_home_dirs (void)
 {
     int rc;
 
@@ -772,7 +774,7 @@ error:
  */
 
 void
-dir_remove_home_dirs ()
+dir_remove_home_dirs (void)
 {
     dir_rmtree (weechat_config_dir);
     if (strcmp (weechat_config_dir, weechat_data_dir) != 0)
@@ -798,7 +800,7 @@ dir_remove_home_dirs ()
  */
 
 char *
-dir_get_string_home_dirs ()
+dir_get_string_home_dirs (void)
 {
     char *dirs[6];
 
@@ -1428,4 +1430,128 @@ dir_file_compress (const char *filename_input,
     {
         return 0;
     }
+}
+
+/*
+ * Compares the content of two files (the attributes of the files like the
+ * permissions or timestamp are ignored).
+ *
+ * Comparison is done like this:
+ *   1. if sizes are different, return 1 (different content)
+ *   2. if sizes are the same, read both files until a difference is found
+ *
+ * Returns:
+ *   0: both files exist and their content is exactly the same
+ *   1: content is different
+ *   2: other error (file not found, read error)
+ */
+
+int
+dir_file_compare (const char *filename1, const char *filename2)
+{
+    char buffer1[4096], buffer2[4096];
+    FILE *f1, *f2;
+    struct stat st;
+    off_t size1, size2;
+    size_t count1, count2;
+    int rc, eof1, eof2;
+
+    if (!filename1 || !filename1[0] || !filename2 || !filename2[0])
+        return 2;
+
+    rc = 1;
+
+    f1 = NULL;
+    f2 = NULL;
+
+    /* get size of first file */
+    if (access (filename1, R_OK) != 0)
+    {
+        rc = 2;
+        goto end;
+    }
+    if (stat (filename1, &st) != 0)
+    {
+        rc = 2;
+        goto end;
+    }
+    size1 = st.st_size;
+
+    /* get size of second file */
+    if (access (filename2, R_OK) != 0)
+    {
+        rc = 2;
+        goto end;
+    }
+    if (stat (filename2, &st) != 0)
+    {
+        rc = 2;
+        goto end;
+    }
+    size2 = st.st_size;
+
+    if (size1 != size2)
+    {
+        /* different size, so different content */
+        rc = 1;
+        goto end;
+    }
+
+    f1 = fopen (filename1, "r");
+    if (!f1)
+    {
+        rc = 2;
+        goto end;
+    }
+    f2 = fopen (filename2, "r");
+    if (!f2)
+    {
+        rc = 2;
+        goto end;
+    }
+
+    while (1)
+    {
+        eof1 = feof (f1);
+        eof2 = feof (f2);
+        if ((eof1 && !eof2) || (!eof1 && eof2))
+        {
+            /* different content */
+            rc = 1;
+            goto end;
+        }
+        if (eof1 && eof2)
+        {
+            /* same content */
+            rc = 0;
+            goto end;
+        }
+        count1 = fread (buffer1, sizeof (char), sizeof (buffer1), f1);
+        count2 = fread (buffer2, sizeof (char), sizeof (buffer2), f2);
+        if (count1 != count2)
+        {
+            /* different content */
+            rc = 1;
+            goto end;
+        }
+        if ((count1 == 0) || (count2 == 0))
+        {
+            /* read error */
+            rc = 2;
+            goto end;
+        }
+        if (memcmp (buffer1, buffer2, count1) != 0)
+        {
+            /* different content */
+            rc = 1;
+            goto end;
+        }
+    }
+
+end:
+    if (f1)
+	fclose (f1);
+    if (f2)
+        fclose (f2);
+    return rc;
 }

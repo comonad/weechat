@@ -1,7 +1,7 @@
 /*
- * relay-remote-network.c - network functions for relay remote
+ * SPDX-FileCopyrightText: 2024-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2024-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Network functions for relay remote */
 
 #include <stdlib.h>
 #include <unistd.h>
@@ -1383,7 +1385,7 @@ relay_remote_network_url_handshake_cb (const void *pointer,
  */
 
 char *
-relay_remote_network_get_handshake_request ()
+relay_remote_network_get_handshake_request (void)
 {
     cJSON *json, *json_algos;
     char *result;

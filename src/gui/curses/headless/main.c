@@ -1,7 +1,7 @@
 /*
- * main.c - entry point for headless mode (no GUI)
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Entry point for headless mode (no GUI) */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -42,28 +44,25 @@
  */
 
 void
-daemonize ()
+daemonize (void)
 {
     pid_t pid;
     int fd, i;
 
-    printf (_("Running WeeChat in background..."));
-    printf (" ");
+    printf ("%s ", _("Running WeeChat in background..."));
 
     pid = fork ();
 
     if (pid < 0)
     {
-        printf (_("fork error"));
-        printf ("\n");
+        printf ("%s\n", _("fork error"));
         exit (EXIT_FAILURE);
     }
 
     if (pid > 0)
     {
         /* parent process */
-        printf (_("OK"));
-        printf ("\n");
+        printf ("%s\n", _("OK"));
         exit (EXIT_SUCCESS);
     }
 

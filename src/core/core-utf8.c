@@ -1,8 +1,8 @@
 /*
- * core-utf8.c - UTF-8 string functions
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2006 Emmanuel Bouthenot <kolter@openics.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
- * Copyright (C) 2006 Emmanuel Bouthenot <kolter@openics.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -19,6 +19,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* UTF-8 string functions */
 
 /* for wcwidth in wchar.h */
 #define _XOPEN_SOURCE
@@ -46,7 +48,7 @@ int local_utf8 = 0;
  */
 
 void
-utf8_init ()
+utf8_init (void)
 {
     local_utf8 = (string_strcasecmp (weechat_local_charset, "utf-8") == 0);
 }
@@ -240,7 +242,7 @@ utf8_prev_char (const char *string_start, const char *string)
 const char *
 utf8_next_char (const char *string)
 {
-    if (!string)
+    if (!string || !string[0])
         return NULL;
 
     /* UTF-8, 2 bytes: 110vvvvv 10vvvvvv */
@@ -309,7 +311,7 @@ utf8_end_of_line (const char *string)
     if (!string)
         return NULL;
 
-    while (string[0] && (string[0] != '\n'))
+    while (string && string[0] && (string[0] != '\n'))
     {
         string = utf8_next_char (string);
     }
@@ -449,10 +451,16 @@ utf8_int_string (unsigned int unicode_value, char *string)
 int
 utf8_char_size (const char *string)
 {
-    if (!string)
+    const char *ptr_next;
+
+    if (!string || !string[0])
         return 0;
 
-    return utf8_next_char (string) - string;
+    ptr_next = utf8_next_char (string);
+    if (!ptr_next)
+        return 0;
+
+    return ptr_next - string;
 }
 
 /*

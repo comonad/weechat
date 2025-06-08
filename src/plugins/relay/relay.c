@@ -1,7 +1,7 @@
 /*
- * relay.c - network communication between WeeChat and remote client
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Network communication between WeeChat and remote client */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -266,6 +268,7 @@ relay_modifier_input_text_display_cb (const void *pointer,
 {
     struct t_gui_buffer *ptr_buffer;
     struct t_relay_remote *ptr_remote;
+    unsigned long value;
     const char *ptr_input, *ptr_text_local, *ptr_text_remote;
     char *text, *new_input;
     int rc, input_get_any_user_data;
@@ -281,9 +284,11 @@ relay_modifier_input_text_display_cb (const void *pointer,
     if (!relay_remotes)
         return NULL;
 
-    rc = sscanf (modifier_data, "%p", &ptr_buffer);
+    rc = sscanf (modifier_data, "%lx", &value);
     if ((rc == EOF) || (rc == 0))
         return NULL;
+
+    ptr_buffer = (struct t_gui_buffer *)value;
 
     if (weechat_buffer_get_pointer (ptr_buffer, "plugin") != weechat_plugin)
         return NULL;

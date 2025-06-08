@@ -1,7 +1,7 @@
 /*
- * exec-command.c - exec command
+ * SPDX-FileCopyrightText: 2014-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2014-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Exec command */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -36,7 +38,7 @@
  */
 
 void
-exec_command_list ()
+exec_command_list (void)
 {
     struct t_exec_cmd *ptr_exec_cmd;
     char str_elapsed[32], str_time1[256], str_time2[256];
@@ -815,7 +817,7 @@ exec_command_exec (const void *pointer, void *data,
  */
 
 void
-exec_command_init ()
+exec_command_init (void)
 {
     weechat_hook_command (
         "exec",

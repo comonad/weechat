@@ -1,7 +1,7 @@
 /*
- * gui-curses-mouse.c - mouse functions for Curses GUI
+ * SPDX-FileCopyrightText: 2011-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2011-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Mouse functions for Curses GUI */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -86,7 +88,7 @@ char *gui_mouse_button_utf8_codes[][2] =
  */
 
 void
-gui_mouse_enable ()
+gui_mouse_enable (void)
 {
     gui_mouse_enabled = 1;
     fprintf (stderr, "\033[?1005h\033[?1006h\033[?1000h\033[?1002h");
@@ -101,7 +103,7 @@ gui_mouse_enable ()
  */
 
 void
-gui_mouse_disable ()
+gui_mouse_disable (void)
 {
     gui_mouse_enabled = 0;
     fprintf (stderr, "\033[?1002l\033[?1000l\033[?1006l\033[?1005l");
@@ -116,7 +118,7 @@ gui_mouse_disable ()
  */
 
 void
-gui_mouse_display_state ()
+gui_mouse_display_state (void)
 {
     gui_chat_printf (NULL,
                      gui_mouse_enabled ?
@@ -143,7 +145,7 @@ gui_mouse_grab_init (int area)
  */
 
 const char *
-gui_mouse_grab_event2input ()
+gui_mouse_grab_event2input (void)
 {
     struct t_gui_focus_info *focus_info;
     static char area[256];

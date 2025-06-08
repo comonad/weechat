@@ -1,7 +1,7 @@
 /*
- * gui-bar-item.c - bar item functions (used by all GUI)
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Bar item functions (used by all GUI) */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -435,7 +437,7 @@ gui_bar_item_get_value (struct t_gui_bar *bar, struct t_gui_window *window,
                 time_diff = util_timeval_diff (&start_time, &end_time);
                 if (time_diff >= debug_long_callbacks)
                 {
-                    str_diff = util_get_microseconds_string (time_diff);
+                    str_diff = util_get_microseconds_string ((unsigned long long)time_diff);
                     log_printf (
                         _("debug: long callback: bar: %s, item: %s, plugin: %s, "
                           "time elapsed: %s"),
@@ -739,7 +741,7 @@ gui_bar_item_free (struct t_gui_bar_item *item)
  */
 
 void
-gui_bar_item_free_all ()
+gui_bar_item_free_all (void)
 {
     while (gui_bar_items)
     {
@@ -2148,6 +2150,7 @@ gui_bar_item_focus_buffer_nicklist_cb (const void *pointer,
     struct t_gui_nick_group *ptr_group;
     struct t_gui_nick *ptr_nick;
     int i, rc, bar_item_line;
+    unsigned long value;
     const char *str_window, *str_buffer, *str_bar_item_line;
     struct t_gui_window *window;
     struct t_gui_buffer *buffer;
@@ -2165,9 +2168,10 @@ gui_bar_item_focus_buffer_nicklist_cb (const void *pointer,
     str_window = hashtable_get (info, "_window");
     if (str_window && str_window[0])
     {
-        rc = sscanf (str_window, "%p", &window);
+        rc = sscanf (str_window, "%lx", &value);
         if ((rc == EOF) || (rc == 0))
             return NULL;
+        window = (struct t_gui_window *)value;
     }
     else
     {
@@ -2182,9 +2186,10 @@ gui_bar_item_focus_buffer_nicklist_cb (const void *pointer,
     str_buffer = hashtable_get (info, "_buffer");
     if (str_buffer && str_buffer[0])
     {
-        rc = sscanf (str_buffer, "%p", &buffer);
+        rc = sscanf (str_buffer, "%lx", &value);
         if ((rc == EOF) || (rc == 0))
             return NULL;
+        buffer = (struct t_gui_buffer *)value;
     }
     if (!buffer)
         return NULL;
@@ -2341,7 +2346,7 @@ gui_bar_item_hook_signal (const char *signal, const char *item)
  */
 
 void
-gui_bar_item_init ()
+gui_bar_item_init (void)
 {
     char name[128];
 
@@ -2553,7 +2558,7 @@ gui_bar_item_init ()
  */
 
 void
-gui_bar_item_end ()
+gui_bar_item_end (void)
 {
     struct t_gui_bar_item_hook *next_bar_item_hook;
 
@@ -2643,7 +2648,7 @@ gui_bar_item_add_to_infolist (struct t_infolist *infolist,
  */
 
 void
-gui_bar_item_print_log ()
+gui_bar_item_print_log (void)
 {
     struct t_gui_bar_item *ptr_item;
 

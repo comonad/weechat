@@ -1,3 +1,8 @@
+// SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+// SPDX-FileCopyrightText: 2009-2016 Krzysztof Koroscik <soltys1@gmail.com>
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // tag::standard[]
 *-a*, *--no-connect*::
     Wyłącza automatyczne łączenie się z serwerami podczas uruchamiania WeeChat.
@@ -33,9 +38,8 @@
 *-h*, *--help*::
     Wyświetla pomoc.
 
-// TRANSLATION MISSING
 *-i*, *--build-info*::
-    Display build information and exit.
+    Wyświetla informację o kompilacji.
 
 *-l*, *--license*::
     Wyświetla licencję.

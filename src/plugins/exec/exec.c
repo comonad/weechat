@@ -1,7 +1,7 @@
 /*
- * exec.c - execution of external commands in WeeChat
+ * SPDX-FileCopyrightText: 2014-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2014-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Execution of external commands in WeeChat */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -115,7 +117,7 @@ exec_search_by_id (const char *id)
  */
 
 struct t_exec_cmd *
-exec_add ()
+exec_add (void)
 {
     struct t_exec_cmd *new_exec_cmd;
     int i;
@@ -642,7 +644,7 @@ exec_free (struct t_exec_cmd *exec_cmd)
  */
 
 void
-exec_free_all ()
+exec_free_all (void)
 {
     while (exec_cmds)
     {
@@ -655,7 +657,7 @@ exec_free_all ()
  */
 
 void
-exec_print_log ()
+exec_print_log (void)
 {
     struct t_exec_cmd *ptr_exec_cmd;
 

@@ -1,7 +1,7 @@
 /*
- * hook-fd.c - WeeChat fd hook
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* WeeChat fd hook */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -89,7 +91,7 @@ hook_fd_search (int fd)
  */
 
 void
-hook_fd_realloc_pollfd ()
+hook_fd_realloc_pollfd (void)
 {
     struct pollfd *ptr_pollfd;
     int count;
@@ -201,7 +203,7 @@ hook_fd (struct t_weechat_plugin *plugin, int fd, int flag_read,
  */
 
 void
-hook_fd_exec ()
+hook_fd_exec (void)
 {
     struct t_hook *ptr_hook, *next_hook;
     struct t_hook_exec_cb hook_exec_cb;

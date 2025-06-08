@@ -1,7 +1,7 @@
 /*
- * typing-status.c - manage self and other users typing status
+ * SPDX-FileCopyrightText: 2021-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2021-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Manage self and other users typing status */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -349,7 +351,7 @@ typing_status_nick_remove (struct t_gui_buffer *buffer, const char *nick)
  */
 
 void
-typing_status_end ()
+typing_status_end (void)
 {
     if (typing_status_self)
     {

@@ -1,7 +1,7 @@
 /*
- * relay-weechat-nicklist.c - nicklist functions for WeeChat protocol
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -19,6 +19,8 @@
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* Nicklist functions for WeeChat protocol */
+
 #include <stdlib.h>
 #include <string.h>
 
@@ -35,7 +37,7 @@
  */
 
 struct t_relay_weechat_nicklist *
-relay_weechat_nicklist_new ()
+relay_weechat_nicklist_new (void)
 {
     struct t_relay_weechat_nicklist *new_nicklist;
 

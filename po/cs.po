@@ -1,6 +1,8 @@
 #
-# Copyright (C) 2005-2011 Jiri Golembiovsky <golemj@gmail.com>
-# Copyright (C) 2015 Ondřej Súkup <mimi.vx@gmail.com>
+# SPDX-FileCopyrightText: 2005-2011 Jiri Golembiovsky <golemj@gmail.com>
+# SPDX-FileCopyrightText: 2015 Ondřej Súkup <mimi.vx@gmail.com>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
 #
 # This file is part of WeeChat, the extensible chat client.
 #
@@ -21,8 +23,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WeeChat\n"
 "Report-Msgid-Bugs-To: flashcode@flashtux.org\n"
-"POT-Creation-Date: 2025-02-18 22:07+0100\n"
-"PO-Revision-Date: 2024-11-20 18:17+0100\n"
+"POT-Creation-Date: 2025-05-04 09:21+0200\n"
+"PO-Revision-Date: 2025-05-04 09:24+0200\n"
 "Last-Translator: Ondřej Súkup <mimi.vx@gmail.com>\n"
 "Language-Team: weechat-dev <weechat-dev@nongnu.org>\n"
 "Language: cs\n"
@@ -5426,6 +5428,14 @@ msgstr "dokončit pouze s prvním nalezenou přezdívkou"
 msgid "chars ignored for nick completion"
 msgstr "znaky ignorovány pro doplňování přezdívky"
 
+msgid ""
+"comma-separated list of nicks to ignore (not completed); the whole nick must "
+"be set in this option even if chars are ignored in completion with option "
+"weechat.completion.nick_ignore_chars; look up for nicks is with exact case "
+"then lower case, so it's possible to use only lower case for nicks in this "
+"option"
+msgstr ""
+
 #, fuzzy
 msgid "send alert (BEL) when a partial completion occurs"
 msgstr "upozornit uživatele pokud nastane částečné doplnění"
@@ -6903,6 +6913,12 @@ msgid ""
 "10 and 99 buffers"
 msgstr ""
 
+msgid "    - ${number_zero}: like ${number} but the number is zero-padded"
+msgstr ""
+
+msgid "    - ${number_zero2}: like ${number2} but the number is zero-padded"
+msgstr ""
+
 msgid ""
 "    - ${number_displayed}: \"1\" if the number is displayed, otherwise \"0\""
 msgstr ""
@@ -7031,7 +7047,7 @@ msgstr ""
 
 msgid ""
 "when the nick prefix is enabled, display a space instead if there is no nick "
-"prefix on the buffer"
+"prefix on the buffer (only for channel, private and list buffers)"
 msgstr ""
 
 #, fuzzy
@@ -16878,8 +16894,11 @@ msgstr "  [c] Storno"
 msgid "xfer chat"
 msgstr "xfer chat"
 
-msgid "ETA"
-msgstr "ETA"
+msgid "time left:"
+msgstr ""
+
+msgid "time left: unknown"
+msgstr ""
 
 msgid "Xfer list"
 msgstr "seznam Xfer"

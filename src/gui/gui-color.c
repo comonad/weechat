@@ -1,7 +1,7 @@
 /*
- * gui-color.c - color functions (used by all GUI)
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Color functions (used by all GUI) */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -1918,7 +1920,7 @@ gui_color_palette_free_value_cb (struct t_hashtable *hashtable,
  */
 
 void
-gui_color_palette_alloc_structs ()
+gui_color_palette_alloc_structs (void)
 {
     if (!gui_color_hash_palette_color)
     {
@@ -2034,7 +2036,7 @@ gui_color_palette_remove (int number)
  */
 
 void
-gui_color_palette_free_structs ()
+gui_color_palette_free_structs (void)
 {
     hashtable_free (gui_color_hash_palette_color);
     hashtable_free (gui_color_hash_palette_alias);
@@ -2046,7 +2048,7 @@ gui_color_palette_free_structs ()
  */
 
 void
-gui_color_init ()
+gui_color_init (void)
 {
     int i;
 
@@ -2061,7 +2063,7 @@ gui_color_init ()
  */
 
 void
-gui_color_end ()
+gui_color_end (void)
 {
     int i;
 

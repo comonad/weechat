@@ -1,7 +1,7 @@
 /*
- * gui-bar.c - bar functions (used by all GUI)
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Bar functions (used by all GUI) */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -1835,7 +1837,7 @@ gui_bar_new_default (enum t_gui_bar_default bar)
  */
 
 void
-gui_bar_use_temp_bars ()
+gui_bar_use_temp_bars (void)
 {
     struct t_gui_bar *ptr_temp_bar, *next_temp_bar;
     int i, num_options_ok;
@@ -1908,7 +1910,7 @@ gui_bar_use_temp_bars ()
  */
 
 void
-gui_bar_create_default_input ()
+gui_bar_create_default_input (void)
 {
     struct t_gui_bar *ptr_bar;
     char *buf;
@@ -1952,7 +1954,7 @@ gui_bar_create_default_input ()
  */
 
 void
-gui_bar_create_default_title ()
+gui_bar_create_default_title (void)
 {
     struct t_gui_bar *ptr_bar;
 
@@ -1974,7 +1976,7 @@ gui_bar_create_default_title ()
  */
 
 void
-gui_bar_create_default_status ()
+gui_bar_create_default_status (void)
 {
     struct t_gui_bar *ptr_bar;
 
@@ -1996,7 +1998,7 @@ gui_bar_create_default_status ()
  */
 
 void
-gui_bar_create_default_nicklist ()
+gui_bar_create_default_nicklist (void)
 {
     struct t_gui_bar *ptr_bar;
 
@@ -2018,7 +2020,7 @@ gui_bar_create_default_nicklist ()
  */
 
 void
-gui_bar_create_default ()
+gui_bar_create_default (void)
 {
     gui_bar_create_default_input ();
     gui_bar_create_default_title ();
@@ -2213,7 +2215,7 @@ gui_bar_free (struct t_gui_bar *bar)
  */
 
 void
-gui_bar_free_all ()
+gui_bar_free_all (void)
 {
     while (gui_bars)
     {
@@ -2383,7 +2385,7 @@ gui_bar_add_to_infolist (struct t_infolist *infolist,
  */
 
 void
-gui_bar_print_log ()
+gui_bar_print_log (void)
 {
     struct t_gui_bar *ptr_bar;
     int i, j;

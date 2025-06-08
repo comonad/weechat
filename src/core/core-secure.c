@@ -1,7 +1,7 @@
 /*
- * core-secure.c - secured data
+ * SPDX-FileCopyrightText: 2013-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2013-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Secured data */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -500,7 +502,7 @@ secure_decrypt_data_not_decrypted (const char *passphrase)
  */
 
 int
-secure_init ()
+secure_init (void)
 {
     char *ptr_phrase;
 
@@ -541,7 +543,7 @@ secure_init ()
  */
 
 void
-secure_end ()
+secure_end (void)
 {
     if (secure_passphrase)
     {

@@ -1,12 +1,13 @@
+// SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+// SPDX-FileCopyrightText: 2014-2019 Ryuunosuke Ayanokouzi <i38w7i3@yahoo.co.jp>
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 = WeeChat プラグイン API リファレンス
 :author: Sébastien Helleu
 :email: flashcode@flashtux.org
 :lang: ja-jp
 include::includes/attributes-ja.adoc[]
-
-翻訳者:
-
-* Ryuunosuke Ayanokouzi <i38w7i3@yahoo.co.jp>, 2014-2019
 
 このマニュアルは WeeChat チャットクライアントについての文書で、WeeChat の一部です。
 
@@ -2231,7 +2232,7 @@ char **weechat_string_split_command (const char *command, char separator);
 戻り値:
 
 * 文字列の配列、分割に失敗した場合は NULL (使用後には必ず
-  <<_free_split_command,free_split_command>> を呼び出して領域を開放してください)
+  <<_string_free_split_command,string_free_split_command>> を呼び出して領域を開放してください)
 
 C 言語での使用例:
 
@@ -4755,6 +4756,44 @@ if (weechat_file_compress ("/tmp/test.txt", "/tmp/test.txt.zst", "zstd", 50))
 [NOTE]
 スクリプト API ではこの関数を利用できません。
 
+// TRANSLATION MISSING
+==== file_compare
+
+_WeeChat ≥ 4.7.0._
+
+Compare the content of two files.
+
+プロトタイプ:
+
+[source,c]
+----
+int weechat_file_compare (const char *filename1, const char *filename2);
+----
+
+引数:
+
+* _filename1_: first file to compare
+* _filename2_: second file to compare
+
+戻り値:
+
+* 0: both files have same content
+* 1: content is different
+* 2: error (file not found or read error)
+
+C 言語での使用例:
+
+[source,c]
+----
+if (weechat_file_compare ("/tmp/test.txt", "/tmp/test2.txt") == 0)
+{
+    /* same content */
+}
+----
+
+[NOTE]
+スクリプト API ではこの関数を利用できません。
+
 [[util]]
 === ユーティリティ
 
@@ -4898,7 +4937,7 @@ weechat_printf (NULL, "date: %s",
 // TRANSLATION MISSING
 ==== util_strftimeval
 
-_WeeChat ≥ 4.2.0, updated in 4.3.0._
+_WeeChat ≥ 4.2.0, updated in 4.3.0, 4.7.0._
 
 Format date and time like function `strftime` in C library, using `struct timeval`
 as input, and supporting extra specifiers.
@@ -4915,6 +4954,8 @@ Arguments:
 * _string_: buffer where the formatted string is stored
 * _max_: string size
 * _format_: format, the same as _strftime_ function, with these extra specifiers:
+** `%@`: return the date expressed in Coordinated Universal Time (UTC)
+   instead of date relative to the user's specified timezone _(WeeChat ≥ 4.7.0)_
 ** `%.N` where `N` is between 1 and 6: zero-padded microseconds on N digits
    (for example `%.3` for milliseconds)
 ** `%f`: alias of `%.6`
@@ -4931,8 +4972,8 @@ C example:
 char time[256];
 struct timeval tv;
 gettimeofday (&tv, NULL);
-weechat_util_strftimeval (time, sizeof (time), "%FT%T.%f", &tv);
-/* result: 2023-12-26T18:10:04.460509 */
+weechat_util_strftimeval (time, sizeof (time), "%@%FT%T.%fZ", &tv);
+/* result: 2023-12-26T18:10:04.460509Z */
 ----
 
 [NOTE]
@@ -4975,7 +5016,8 @@ weechat_util_parse_time ("2023-12-25T10:29:09.456789Z", &tv);  /* == 1 */
 
 ==== util_version_number
 
-_WeeChat バージョン 0.3.9 以上で利用可。_
+// TRANSLATION MISSING
+_WeeChat ≥ 0.3.9, updated in 4.7.0._
 
 WeeChat バージョンの文字列を番号に変換。
 
@@ -4983,7 +5025,7 @@ WeeChat バージョンの文字列を番号に変換。
 
 [source,c]
 ----
-int weechat_util_version_number (const char *version);
+unsigned long weechat_util_version_number (const char *version);
 ----
 
 引数:
@@ -11127,6 +11169,11 @@ _WeeChat ≥ 4.1.0._
 
 URL transfer.
 
+This function is similar to <<_hook_process,hook_process>> and
+<<_hook_process_hashtable,hook_process_hashtable>> with command "url:..."
+but it uses a thread instead of a new process, making it more lightweight
+and thus recommended for this usage.
+
 プロトタイプ:
 
 [source,c]
@@ -15792,8 +15839,8 @@ void weechat_window_set_title (const char *title);
 
 引数:
 
-* _title_: 端末の新しいタイトル (タイトルをリセットする場合は NULL);
-  この文字列は評価されるため、文字列内に `${info:version}` などの変数を含めることが可能です
+* _title_: 端末の新しいタイトル; この文字列は評価されるため、文字列内に
+  `${info:version}` などの変数を含めることが可能です
   (<<_string_eval_expression,string_eval_expression>> を参照)
 
 C 言語での使用例:

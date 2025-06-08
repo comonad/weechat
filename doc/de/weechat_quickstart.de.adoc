@@ -1,14 +1,15 @@
+// SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+// SPDX-FileCopyrightText: 2006 Frank Zacharias <frank_zacharias@web.de>
+// SPDX-FileCopyrightText: 2009 Juergen Descher <jhdl@gmx.net>
+// SPDX-FileCopyrightText: 2009-2025 Nils Görs <weechatter@arcor.de>
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 = WeeChat Quickstart Anleitung
 :author: Sébastien Helleu
 :email: flashcode@flashtux.org
 :lang: de
 include::includes/attributes-de.adoc[]
-
-Übersetzer:
-
-* Frank Zacharias <frank_zacharias@web.de>, 2006
-* Juergen Descher <jhdl@gmx.net>, 2009
-* Nils Görs <weechatter@arcor.de>, 2009-2018
 
 [[start]]
 == Start von WeeChat

@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+
 # WeeChat Authors
 
 ## Developers
@@ -23,6 +29,7 @@ Alphabetically:
 - Asakura
 - Bazerka
 - Benoit Papillault (benoit)
+- Caleb Josue Ruiz Torres
 - Chris Hills
 - Christian Duerr
 - Christian Heinz
@@ -64,6 +71,7 @@ Alphabetically:
 - jesopo
 - Jim Ramsay (lack)
 - Jiri Golembiovsky (GolemJ)
+- Joe Hermaszewski
 - Joey Pabalinas (alyptik)
 - Johan Rylander
 - Johannes Kuhn

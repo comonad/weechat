@@ -1,7 +1,7 @@
 /*
- * relay-raw.c - functions for Relay raw data messages
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Functions for Relay raw data messages */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -164,7 +166,7 @@ relay_raw_message_free (struct t_relay_raw_message *raw_message)
  */
 
 void
-relay_raw_message_free_all ()
+relay_raw_message_free_all (void)
 {
     while (relay_raw_messages)
     {
@@ -177,7 +179,7 @@ relay_raw_message_free_all ()
  */
 
 void
-relay_raw_message_remove_old ()
+relay_raw_message_remove_old (void)
 {
     int max_messages;
 

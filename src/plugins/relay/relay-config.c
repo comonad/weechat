@@ -1,7 +1,7 @@
 /*
- * relay-config.c - relay configuration options (file relay.conf)
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Relay configuration options (file relay.conf) */
 
 #include <unistd.h>
 #include <stdlib.h>
@@ -1156,7 +1158,7 @@ relay_config_create_option_temp (struct t_relay_remote *temp_remote,
  */
 
 void
-relay_config_use_temp_remotes ()
+relay_config_use_temp_remotes (void)
 {
     struct t_relay_remote *ptr_temp_remote, *next_temp_remote;
     int i, num_options_ok;
@@ -1414,7 +1416,7 @@ relay_config_update_cb (const void *pointer, void *data,
  */
 
 int
-relay_config_init ()
+relay_config_init (void)
 {
     relay_config_file = weechat_config_new (RELAY_CONFIG_PRIO_NAME,
                                             &relay_config_reload, NULL, NULL);
@@ -1931,7 +1933,7 @@ relay_config_init ()
  */
 
 int
-relay_config_read ()
+relay_config_read (void)
 {
     int rc;
 
@@ -1953,7 +1955,7 @@ relay_config_read ()
  */
 
 int
-relay_config_write ()
+relay_config_write (void)
 {
     return weechat_config_write (relay_config_file);
 }
@@ -1963,7 +1965,7 @@ relay_config_write ()
  */
 
 void
-relay_config_free ()
+relay_config_free (void)
 {
     weechat_config_free (relay_config_file);
     relay_config_file = NULL;

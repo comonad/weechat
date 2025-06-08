@@ -1,5 +1,7 @@
 /*
- * Copyright (C) 2021-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2021-2025 Sébastien Helleu <flashcode@flashtux.org>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -40,6 +42,6 @@ extern struct t_typing *typing_list;
 
 extern struct t_weechat_plugin *weechat_typing_plugin;
 
-extern void typing_setup_hooks ();
+extern void typing_setup_hooks (void);
 
 #endif /* WEECHAT_PLUGIN_TYPING_H */

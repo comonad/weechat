@@ -1,7 +1,7 @@
 /*
- * relay-remote-event.c - process events received from relay remote
+ * SPDX-FileCopyrightText: 2024-2025 Sébastien Helleu <flashcode@flashtux.org>
  *
- * Copyright (C) 2024-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -18,6 +18,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Process events received from relay remote */
 
 #include <stdlib.h>
 #include <unistd.h>
@@ -359,14 +361,14 @@ relay_remote_event_line_update (struct t_relay_remote_event *event)
     if (!hashtable)
         return;
 
-    snprintf (str_value, sizeof (str_value), "%ld", tv_date.tv_sec);
+    snprintf (str_value, sizeof (str_value), "%lld", (long long)tv_date.tv_sec);
     weechat_hashtable_set (hashtable, "date", str_value);
-    snprintf (str_value, sizeof (str_value), "%ld", tv_date.tv_usec);
+    snprintf (str_value, sizeof (str_value), "%ld", (long)tv_date.tv_usec);
     weechat_hashtable_set (hashtable, "date_usec", str_value);
 
-    snprintf (str_value, sizeof (str_value), "%ld", tv_date_printed.tv_sec);
+    snprintf (str_value, sizeof (str_value), "%lld", (long long)tv_date_printed.tv_sec);
     weechat_hashtable_set (hashtable, "date_printed", str_value);
-    snprintf (str_value, sizeof (str_value), "%ld", tv_date_printed.tv_usec);
+    snprintf (str_value, sizeof (str_value), "%ld", (long)tv_date_printed.tv_usec);
     weechat_hashtable_set (hashtable, "date_usec_printed", str_value);
 
     tags = relay_remote_build_string_tags (

@@ -1,5 +1,7 @@
 /*
- * Copyright (C) 2011-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2011-2025 Sébastien Helleu <flashcode@flashtux.org>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -151,9 +153,9 @@ extern int hdata_update (struct t_hdata *hdata, void *pointer,
 extern const char *hdata_get_string (struct t_hdata *hdata,
                                      const char *property);
 extern void hdata_free_all_plugin (struct t_weechat_plugin *plugin);
-extern void hdata_free_all ();
-extern void hdata_print_log ();
-extern void hdata_init ();
-extern void hdata_end ();
+extern void hdata_free_all (void);
+extern void hdata_print_log (void);
+extern void hdata_init (void);
+extern void hdata_end (void);
 
 #endif /* WEECHAT_HDATA_H */

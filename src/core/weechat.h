@@ -1,6 +1,8 @@
 /*
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
- * Copyright (C) 2006 Emmanuel Bouthenot <kolter@openics.org>
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2006 Emmanuel Bouthenot <kolter@openics.org>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -118,6 +120,7 @@ extern char *weechat_data_dir;
 extern char *weechat_state_dir;
 extern char *weechat_cache_dir;
 extern char *weechat_runtime_dir;
+extern int weechat_locale_ok;
 extern char *weechat_local_charset;
 extern int weechat_plugin_no_dlclose;
 extern int weechat_no_gnutls;
@@ -126,10 +129,10 @@ extern struct t_weelist *weechat_startup_commands;
 extern int weechat_auto_connect;
 extern int weechat_auto_load_scripts;
 
-extern void weechat_term_check ();
+extern void weechat_term_check (void);
 extern void weechat_shutdown (int return_code, int crash);
-extern void weechat_init_gettext ();
-extern void weechat_init (int argc, char *argv[], void (*gui_init_cb)());
+extern void weechat_init_gettext (void);
+extern void weechat_init (int argc, char *argv[], void (*gui_init_cb)(void));
 extern void weechat_end (void (*gui_end_cb)(int clean_exit));
 
 #endif /* WEECHAT_H */

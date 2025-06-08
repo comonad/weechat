@@ -1,6 +1,8 @@
 #!/bin/sh
 #
-# Copyright (C) 2024-2025 Sébastien Helleu <flashcode@flashtux.org>
+# SPDX-FileCopyrightText: 2024-2025 Sébastien Helleu <flashcode@flashtux.org>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
 #
 # This file is part of WeeChat, the extensible chat client.
 #
@@ -76,6 +78,7 @@ url="$1"
 
 schemathesis run \
     --checks all \
+    --show-trace \
     --validate-schema=true \
     --experimental=openapi-3.1 \
     --base-url "${url}/api" \

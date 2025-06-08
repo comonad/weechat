@@ -1,9 +1,9 @@
 /*
- * weechat-python.c - python plugin for WeeChat
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2005-2007 Emmanuel Bouthenot <kolter@openics.org>
+ * SPDX-FileCopyrightText: 2012 Simon Arlott
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
- * Copyright (C) 2005-2007 Emmanuel Bouthenot <kolter@openics.org>
- * Copyright (C) 2012 Simon Arlott
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -20,6 +20,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Python plugin for WeeChat */
 
 #undef _
 
@@ -286,7 +288,7 @@ weechat_python_dict_to_hashtable (PyObject *dict, int size,
  */
 
 void
-weechat_python_output_flush ()
+weechat_python_output_flush (void)
 {
     const char *ptr_command;
     char *temp_buffer, *command;
@@ -602,7 +604,7 @@ end:
  * Initializes the "weechat" module.
  */
 
-static PyObject *weechat_python_init_module_weechat ()
+static PyObject *weechat_python_init_module_weechat (void)
 {
     PyObject *weechat_module;
     int i;
@@ -645,7 +647,7 @@ static PyObject *weechat_python_init_module_weechat ()
  */
 
 void
-weechat_python_set_output ()
+weechat_python_set_output (void)
 {
     PyObject *weechat_outputs;
 
@@ -981,7 +983,7 @@ weechat_python_unload_name (const char *name)
  */
 
 void
-weechat_python_unload_all ()
+weechat_python_unload_all (void)
 {
     while (python_scripts)
     {
@@ -1089,7 +1091,7 @@ weechat_python_eval (struct t_gui_buffer *buffer, int send_to_buffer_as_input,
  */
 
 void
-weechat_python_init_before_autoload ()
+weechat_python_init_before_autoload (void)
 {
 #if PY_VERSION_HEX >= 0x030C0000 && PY_VERSION_HEX < 0x030D0000
     /*
@@ -1308,7 +1310,7 @@ weechat_python_info_eval_cb (const void *pointer, void *data,
  */
 
 struct t_infolist *
-weechat_python_infolist_functions ()
+weechat_python_infolist_functions (void)
 {
     struct t_infolist *infolist;
     struct t_infolist_item *item;
@@ -1340,7 +1342,7 @@ weechat_python_infolist_functions ()
  */
 
 struct t_infolist *
-weechat_python_infolist_constants ()
+weechat_python_infolist_constants (void)
 {
     struct t_infolist *infolist;
     struct t_infolist_item *item;

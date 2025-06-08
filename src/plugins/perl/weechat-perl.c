@@ -1,8 +1,8 @@
 /*
- * weechat-perl.c - perl plugin for WeeChat
+ * SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+ * SPDX-FileCopyrightText: 2005-2008 Emmanuel Bouthenot <kolter@openics.org>
  *
- * Copyright (C) 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
- * Copyright (C) 2005-2008 Emmanuel Bouthenot <kolter@openics.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * This file is part of WeeChat, the extensible chat client.
  *
@@ -19,6 +19,8 @@
  * You should have received a copy of the GNU General Public License
  * along with WeeChat.  If not, see <https://www.gnu.org/licenses/>.
  */
+
+/* Perl plugin for WeeChat */
 
 #undef _
 
@@ -233,7 +235,7 @@ weechat_perl_hash_to_hashtable (SV *hash, int size, const char *type_keys,
  */
 
 void
-weechat_perl_output_flush ()
+weechat_perl_output_flush (void)
 {
     const char *ptr_command;
     char *temp_buffer, *command;
@@ -352,7 +354,7 @@ weechat_perl_exec (struct t_plugin_script *script,
     if (weechat_asprintf (
             &func,
             "%s::%s",
-            (char *) ((script->interpreter) ? script->interpreter : perl_main)
+            (char *) ((script->interpreter) ? script->interpreter : perl_main),
             function) < 0)
     {
         return NULL;
@@ -784,7 +786,7 @@ weechat_perl_unload_name (const char *name)
  */
 
 void
-weechat_perl_unload_all ()
+weechat_perl_unload_all (void)
 {
     while (perl_scripts)
     {

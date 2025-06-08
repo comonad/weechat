@@ -1,12 +1,13 @@
+// SPDX-FileCopyrightText: 2003-2025 Sébastien Helleu <flashcode@flashtux.org>
+// SPDX-FileCopyrightText: 2021-2025 Иван Пешић <ivan.pesic@gmail.com>
+//
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 = WeeChat референтни приручник API додатака
 :author: Sébastien Helleu
 :email: flashcode@flashtux.org
 :lang: sr
 include::includes/attributes-sr.adoc[]
-
-Превод:
-
-* Иван Пешић (<ivan.pesic@gmail.com>), 2025.
 
 Ово упутство описује WeeChat чет клијент и део је програма WeeChat.
 
@@ -2085,7 +2086,7 @@ char **weechat_string_split_command (const char *command, char separator);
 
 Повратна вредност:
 
-* низ стрингова, NULL у случају проблема (након употребе мора да се ослободи позивом <<_free_split_command,free_split_command>>)
+* низ стрингова, NULL у случају проблема (након употребе мора да се ослободи позивом <<_string_free_split_command,string_free_split_command>>)
 
 C пример:
 
@@ -4483,6 +4484,44 @@ if (weechat_file_compress ("/tmp/test.txt", "/tmp/test.txt.zst", "zstd", 50))
 [NOTE]
 Ова функција није доступна у API скриптовања.
 
+// TRANSLATION MISSING
+==== file_compare
+
+_WeeChat ≥ 4.7.0._
+
+Compare the content of two files.
+
+Прототип:
+
+[source,c]
+----
+int weechat_file_compare (const char *filename1, const char *filename2);
+----
+
+Аргументи:
+
+* _filename1_: first file to compare
+* _filename2_: second file to compare
+
+Повратна вредност:
+
+* 0: both files have same content
+* 1: content is different
+* 2: error (file not found or read error)
+
+C пример:
+
+[source,c]
+----
+if (weechat_file_compare ("/tmp/test.txt", "/tmp/test2.txt") == 0)
+{
+    /* same content */
+}
+----
+
+[NOTE]
+Ова функција није доступна у API скриптовања.
+
 [[util]]
 === Алати
 
@@ -4624,7 +4663,7 @@ weechat_printf (NULL, "date: %s",
 
 ==== util_strftimeval
 
-_WeeChat ≥ 4.2.0, ажурирано у 4.3.0._
+_WeeChat ≥ 4.2.0, ажурирано у 4.3.0, 4.7.0._
 
 Форматира датум и време као функција `strftime` из C библиотеке, користећи `struct timeval`
 као улаз уз подршку за додатне спецификаторе.
@@ -4641,6 +4680,9 @@ int weechat_util_strftimeval (char *string, int max, const char *format, struct 
 * _string_: бафер у који се смешта форматирани стринг
 * _max_: величина стринга
 * _format_: формат, исто као за _strftime_ функцију, са следећим додатним спецификаторима:
+// TRANSLATION MISSING
+** `%@`: return the date expressed in Coordinated Universal Time (UTC)
+   instead of date relative to the user's specified timezone _(WeeChat ≥ 4.7.0)_
 ** `%.N` где је `N` између 1 и 6: микросекунде допуњене нулама на N цифара
    (на пример `%.3` за милисекунде)
 ** `%f`: алијас за `%.6`
@@ -4657,8 +4699,8 @@ C пример:
 char time[256];
 struct timeval tv;
 gettimeofday (&tv, NULL);
-weechat_util_strftimeval (time, sizeof (time), "%FT%T.%f", &tv);
-/* резултат: 2023-12-26T18:10:04.460509 */
+weechat_util_strftimeval (time, sizeof (time), "%@%FT%T.%fZ", &tv);
+/* резултат: 2023-12-26T18:10:04.460509Z */
 ----
 
 [NOTE]
@@ -4700,7 +4742,7 @@ weechat_util_parse_time ("2023-12-25T10:29:09.456789Z", &tv);  /* == 1 */
 
 ==== util_version_number
 
-_WeeChat ≥ 0.3.9._
+_WeeChat ≥ 0.3.9, ажурирано у верзији 4.7.0._
 
 Конвертује стринг са верзијом програма WeeChat у број.
 
@@ -4708,7 +4750,7 @@ _WeeChat ≥ 0.3.9._
 
 [source,c]
 ----
-int weechat_util_version_number (const char *version);
+unsigned long weechat_util_version_number (const char *version);
 ----
 
 Аргументи:
@@ -10702,6 +10744,11 @@ _WeeChat ≥ 4.1.0._
 
 URL трансфер.
 
+Ова функција личи на <<_hook_process,hook_process>> и
+<<_hook_process_hashtable,hook_process_hashtable>> са командом "url:..."
+али уместо новог процеса користи нит, па тако мање оптерећује систем и
+препоручује се њена употреба.
+
 Прототип:
 
 [source,c]
@@ -12177,21 +12224,19 @@ int weechat_hook_signal_send (const char *signal, const char *type_data,
 
 Аргументи:
 
-// TRANSLATION MISSING
-* _signal_: сигнал који се шаље; flags are allowed before the signal name (see below)
+* _signal_: сигнал који се шаље; пре имена сигнала су дозвољене заставице (погледајте испод)
   _(WeeChat ≥ 4.5.0)_
 * _type_data_: тип података који се шаљу уз сигнал (погледајте <<_hook_signal,hook_signal>>)
 * _signal_data_: подаци који се шаљу уз сигнал
 
-// TRANSLATION MISSING
-The signal name can contain flags with the following format: `[flags:xxx,yyy]signal`
-where `xxx` and `yyy` are names of flags, and `signal` the signal name. +
-The following flags are supported:
+Име сигнала може да садржи заставице у следећем формату: `[flags:ааа,ббб]сигнал`
+где су `ааа` и `ббб` имена заставица, а `сигнал` је име сигнала. +
+Подржане су следеће заставице:
 
-* _stop_on_error_: exit immediately if a callback returns WEECHAT_RC_ERROR
-  (remaining callbacks are then NOT executed) _(WeeChat ≥ 4.5.0)_
-* _ignore_eat_: consider any callback returning WEECHAT_RC_OK_EAT is in fact
-  WEECHAT_RC_OK and execute remaining callbacks _(WeeChat ≥ 4.5.0)_
+* _stop_on_error_: извршавање се тренутно прекида ако функција повратног позива враћа WEECHAT_RC_ERROR
+  (преостале функције повратног позива се НЕ извршавају) _(WeeChat ≥ 4.5.0)_
+* _ignore_eat_: сматра се да било која функција повратног позива која враћа WEECHAT_RC_OK_EAT
+  уствари враћа WEECHAT_RC_OK и извршавају се преостале функције повратног позива _(WeeChat ≥ 4.5.0)_
 
 Повратна вредност _(WeeChat ≥ 1.0)_:
 
@@ -12505,8 +12550,7 @@ int weechat_hook_hsignal_send (const char *signal, struct t_hashtable *hashtable
 
 Аргументи:
 
-// TRANSLATION MISSING
-* _signal_: сигнал који се шаље; flags are allowed before the signal name
+* _signal_: сигнал који се шаље; испред имена сигнала су дозвољене заставице
   (see function <<_hook_signal_send,hook_signal_send>>) _(WeeChat ≥ 4.5.0)_
 * _hashtable_: хеш табела
 
@@ -13621,10 +13665,9 @@ void weechat_hook_set (struct t_hook *hook, const char *property,
 | Име под додатка (обично је то име скрипте које се приказује у
   `/help команда` за куку типа _command_).
 
-// TRANSLATION MISSING
 | keep_spaces_right | 4.6.0 | _command_, _command_run_
-| "0" or "1"
-| Keep trailing spaces in command arguments when it is executed.
+| "0" или "1"
+| Задржава размаке на крају аргумената команде када се извршава.
 
 | stdin | 0.4.3 | _process_, _process_hashtable_ | било који стринг
 | Шаље податке на стандардни улаз (_stdin_) дете процеса.
@@ -15098,7 +15141,9 @@ void weechat_window_set_title (const char *title);
 
 Аргументи:
 
-* _title_: нови наслов за терминал (NULL ако желите да ресетујете наслов); стринг се израчунава, тако да је могуће коришћење променљивих као што је `${info:version}` (погледајте <<_string_eval_expression,string_eval_expression>>)
+* _title_: нови наслов за терминал; стринг се израчунава, тако да је могуће
+  коришћење променљивих као што је `${info:version}`
+  (погледајте <<_string_eval_expression,string_eval_expression>>)
 
 C пример:
 
@@ -16633,8 +16678,7 @@ def my_completion_cb(data: str, completion_item: str, buffer: str, completion: s
 
 _WeeChat ≥ 4.6.0._
 
-// TRANSLATION MISSING
-Set a completion property.
+Поставља особину довршавања.
 
 Прототип:
 
@@ -16657,10 +16701,9 @@ void weechat_completion_get_string (struct t_gui_completion *completion,
 |===
 | Име | Мин WeeChat | Вредност | Опис
 
-// TRANSLATION MISSING
-| add_space | 4.6.0 | "0" or "1"
-| "0": do not add space after completion +
-  "1": add space after completion (default).
+| add_space | 4.6.0 | "0" или "1"
+| "0": након довршавања се не додаје размак +
+  "1": након довршавања се додаје размак (подразумевано).
 |===
 
 C пример:
@@ -16672,7 +16715,7 @@ my_completion_cb (const void *pointer, void *data, const char *completion_item,
                   struct t_gui_buffer *buffer,
                   struct t_gui_completion *completion)
 {
-    /* do not add space after completion */
+    /* не додај размак након довршавања */
     weechat_completion_set (completion, "add_space", "0");
 
     /* ... */
@@ -16690,7 +16733,7 @@ def completion_set(completion: str, property: str, value: str) -> int: ...
 
 # пример
 def my_completion_cb(data: str, completion_item: str, buffer: str, completion: str) -> int:
-    # do not add space after completion
+    # не додај размак након довршавања
     weechat.completion_set(completion, "add_space", "0")
     # ...
     return weechat.WEECHAT_RC_OK
